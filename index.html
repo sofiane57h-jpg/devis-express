@@ -103,19 +103,19 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
       font-size: 0.88rem;
     }
 
-    .nav-links a {
+    .nav-links a:not(.btn) {
       color: rgba(255, 255, 255, 0.86);
       text-decoration: none;
       font-weight: 600;
       transition: color 0.15s ease;
     }
 
-    .nav-links a:hover {
+    .nav-links a:not(.btn):hover {
       color: #ffffff;
     }
 
@@ -323,11 +323,9 @@
 
     .toolbar {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .filters {
@@ -337,12 +335,13 @@
     }
 
     .filter-btn {
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #ffffff;
       color: var(--text);
-      font-size: 0.84rem;
+      font: inherit;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -360,14 +359,53 @@
     }
 
     .search-input {
-      min-width: 250px;
-      max-width: 340px;
-      flex: 1;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .trade-sections {
+      display: grid;
+      gap: 28px;
+    }
+
+    .trade-category-group {
+      display: grid;
+      gap: 14px;
+    }
+
+    .trade-category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .trade-category-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .trade-category-badge {
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(345px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
       gap: 20px;
     }
 
@@ -456,7 +494,7 @@
     }
 
     .trade-card h3 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--navy);
       line-height: 1.22;
     }
@@ -814,7 +852,7 @@
         <p>Accédez à 13 corps de métiers qualifiés : main-d'œuvre, fournitures, engins de chantier et évacuation des déchets détaillés ligne par ligne sur un devis A4 clair, signé et prêt à démarrer.</p>
         <div class="hero-actions">
           <a href="#abonnement" class="btn btn-white">Activer l'abonnement (25 €/mois)</a>
-          <a href="#metiers" class="btn btn-ghost">Voir les 13 métiers en images</a>
+          <a href="#metiers" class="btn btn-ghost">Voir les 13 catégories métiers</a>
         </div>
       </div>
       <div class="hero-stats">
@@ -828,7 +866,7 @@
         </div>
         <div class="stat-card">
           <strong>13 métiers</strong>
-          <span>Photos dédiées, logos &amp; onglets</span>
+          <span>Catégories dédiées, logos &amp; onglets</span>
         </div>
         <div class="stat-card">
           <strong>Export A4</strong>
@@ -872,22 +910,17 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>2. Catalogue illustré des 13 corps de métiers</h2>
-            <p>Chaque carte affiche une image dédiée au métier (remplaçable par vos propres photos dans <code>images/&lt;metier&gt;.jpg</code>), son logo et un bouton vers son onglet de devis.</p>
+            <h2>2. Catégories par corps de métier (13 métiers)</h2>
+            <p>Chaque métier dispose de sa propre catégorie. Cliquez sur un bouton pour afficher uniquement ce métier ou parcourez les 13 sections ci-dessous (photos remplaçables dans <code>images/&lt;metier&gt;.jpg</code>).</p>
           </div>
         </div>
 
         <div class="toolbar">
-          <div class="filters" role="group" aria-label="Filtrer par famille">
-            <button type="button" class="filter-btn active" data-filter="all">Tous (13)</button>
-            <button type="button" class="filter-btn" data-filter="exterieur">Espaces verts &amp; Arbres</button>
-            <button type="button" class="filter-btn" data-filter="logistique">Déménagement, Débarras &amp; Propreté</button>
-            <button type="button" class="filter-btn" data-filter="batiment">Gros œuvre &amp; Second œuvre</button>
-          </div>
+          <div class="filters" id="tradeFilters" role="group" aria-label="Filtrer par corps de métier"></div>
           <input type="search" id="searchInput" class="search-input" placeholder="Rechercher un métier, peintre, engin...">
         </div>
 
-        <div class="cards-grid" id="cardsGrid"></div>
+        <div class="trade-sections" id="cardsGrid"></div>
       </div>
     </section>
 
@@ -1147,8 +1180,8 @@
   </footer>
 
   <script>
-    const STORAGE_PROFILE = "prodevis_profile_v6";
-    const STORAGE_HISTORY = "prodevis_history_v6";
+    const STORAGE_PROFILE = "prodevis_profile_v7";
+    const STORAGE_HISTORY = "prodevis_history_v7";
 
     const DEFAULT_PROFILE = {
       siret: "000 000 000 00000 — RM / RCS",
@@ -1177,7 +1210,6 @@
     const TRADES = [
       {
         id: "demenagement",
-        category: "logistique",
         badge: "Transport & Mobilier",
         name: "Entreprise de déménagement",
         company: "Horizon Déménagement SAS",
@@ -1198,7 +1230,6 @@
       },
       {
         id: "paysagiste",
-        category: "exterieur",
         badge: "Extérieur & Jardins",
         name: "Paysagiste",
         company: "Atelier Vert Paysage SARL",
@@ -1219,7 +1250,6 @@
       },
       {
         id: "debarras",
-        category: "logistique",
         badge: "Tri & Évacuation",
         name: "Entreprise de débarras",
         company: "ClearBox Débarras SAS",
@@ -1240,7 +1270,6 @@
       },
       {
         id: "macon",
-        category: "batiment",
         badge: "Gros œuvre",
         name: "Maçon",
         company: "Bâti Pierre Maçonnerie SARL",
@@ -1261,7 +1290,6 @@
       },
       {
         id: "electricien",
-        category: "batiment",
         badge: "Courant fort & faible",
         name: "Électricien",
         company: "Volt Sûr Électricité SAS",
@@ -1282,7 +1310,6 @@
       },
       {
         id: "elagueur",
-        category: "exterieur",
         badge: "Arbres & Hauteur",
         name: "Élagueur grimpeur",
         company: "Canopée Élagage EI",
@@ -1303,7 +1330,6 @@
       },
       {
         id: "macon-paysager",
-        category: "batiment",
         badge: "Maçonnerie extérieure",
         name: "Maçon paysager",
         company: "Pierre & Cour Aménagement SARL",
@@ -1324,7 +1350,6 @@
       },
       {
         id: "nettoyage",
-        category: "logistique",
         badge: "Façades & Toitures",
         name: "Nettoyage & démoussage",
         company: "Net'Extérieur Pro SAS",
@@ -1345,7 +1370,6 @@
       },
       {
         id: "multiservices",
-        category: "batiment",
         badge: "Remise en état",
         name: "Multi-services / Dépannage",
         company: "Bâti Services Express EI",
@@ -1366,7 +1390,6 @@
       },
       {
         id: "plombier",
-        category: "batiment",
         badge: "Eau & Chauffage",
         name: "Plombier chauffagiste",
         company: "AquaTherm Plomberie SARL",
@@ -1387,7 +1410,6 @@
       },
       {
         id: "couvreur",
-        category: "batiment",
         badge: "Toiture & Zinguerie",
         name: "Couvreur zingueur",
         company: "Toits Horizon Couverture SAS",
@@ -1408,10 +1430,8 @@
       },
       {
         id: "carreleur",
-        category: "batiment",
         badge: "Sols & Faïence",
         name: "Carreleur",
         company: "Atelier Grès & Faïence SARL",
         fleet: "Carrelette électrique à eau, malaxeur, niveau laser",
-        insurance: "RC Pro & Décennale Revêtements durs (zone couverte)",
-        defaultVat
+        insurance: "RC Pro & Décennale Revêtements d
