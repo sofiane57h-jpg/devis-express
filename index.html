@@ -603,7 +603,8 @@
           <tbody>${rows}</tbody>
         </table>
         <div class="totals">${el("totals").innerHTML}</div>
-        <p style="margin-top:32px;">Bon pour accord — Date et signature du client :</p>
+        <p style="margin-top:32px;">Bon pour accord — Date et signature du client :</p>        ${window.getSignatureDataUrl && window.getSignatureDataUrl() ? `<img src="${window.getSignatureDataUrl()}" alt="Signature client" style="max-height:90px;display:block;margin-top:8px;" />` : ""}
+        
       `;
       window.print();
     });
