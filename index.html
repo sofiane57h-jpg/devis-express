@@ -1,1842 +1,445 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f4c81" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <title>Devis Express — Logiciel Devis &amp; Factures pour Artisans</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Annuaire d'Artisans & Devis Complets A4 — Bleu Roi</title>
   <style>
     :root {
-      --primary: #0f4c81;
-      --primary-hover: #0b3a63;
-      --primary-soft: #eef5fc;
-      --bg: #f4f6f8;
-      --card: #ffffff;
-      --text: #1b2430;
-      --muted: #5c6773;
-      --border: #d8dee6;
-      --warn-bg: #fff6e5;
-      --warn-text: #7a4b00;
-      --ok: #15803d;
-      --ok-soft: #dcfce7;
-      --container: 1120px;
+      --bg: #f2f6fc;
+      --surface: #ffffff;
+      --soft: #e8f0fe;
+      --text: #132238;
+      --muted: #4b5e78;
+      --primary: #1d4ed8;
+      --dark: #1e3a8a;
+      --accent: #38bdf8;
+      --border: #d2def2;
     }
-
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--container);
-      margin: 0 auto;
-      padding: 0 18px;
-    }
-
-    /* Barre de navigation */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 62px;
-    }
-
-    .brand {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--primary);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 22px;
-      font-size: 0.93rem;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .nav-links a:hover { color: var(--primary); }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .banner {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border: 1px solid #f0d39a;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin: 14px 0 0;
-    }
-
-    /* Boutons */
-    button, .btn-link {
-      border: 1px solid transparent;
-      border-radius: 9px;
-      padding: 10px 15px;
-      font-size: 0.94rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-soft { background: #e8eef5; color: var(--primary); }
-    .btn-outline { background: #fff; color: var(--primary); border-color: var(--border); }
-    .btn-outline:hover { border-color: var(--primary); }
-    .btn-del { background: #fdecec; color: #a61b1b; padding: 10px; }
-
-    /* Hero responsive */
-    .hero { padding: 28px 0 40px; }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .pill {
-      display: inline-block;
-      margin-bottom: 12px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    h1 {
-      font-size: clamp(1.75rem, 3.8vw, 2.75rem);
-      line-height: 1.14;
-      margin: 0 0 12px;
-      color: var(--text);
-      letter-spacing: -0.025em;
-    }
-
-    h2 { font-size: 1.12rem; margin: 0 0 10px; }
-    h3 { font-size: 1.12rem; margin: 0 0 8px; }
-
-    .lead {
-      font-size: 1.02rem;
-      color: var(--muted);
-      margin: 0 0 20px;
-      max-width: 56ch;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 14px;
-    }
-
-    .chip {
-      background: #eff6ff;
-      color: #1e3a8a;
-      border: 1px solid #bfdbfe;
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    /* Aperçu PDF */
-    .pdf-mock {
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 18px;
-      font-size: 12px;
-      color: var(--text);
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
-    }
-
-    .pdf-mock-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 2px solid var(--primary);
-    }
-
-    .pdf-mock table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 12px;
-      font-size: 11.5px;
-    }
-
-    .pdf-mock th, .pdf-mock td {
-      padding: 6px;
-      border-bottom: 1px solid #e2e8f0;
-      text-align: left;
-    }
-
-    .pdf-mock th.num, .pdf-mock td.num { text-align: right; }
-
-    /* Sections marketing */
-    .band { padding: 44px 0; }
-    .band-white {
-      background: #fff;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .band-head {
-      max-width: 720px;
-      margin: 0 auto 26px;
-      text-align: center;
-    }
-
-    .band-head h2 {
-      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
-      margin-bottom: 8px;
-    }
-
-    .band-head p { margin: 0; color: var(--muted); }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .info-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-    }
-
-    .band-white .info-card { background: var(--bg); }
-    .info-card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
-
-    .split {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: center;
-      padding: 22px 0;
-    }
-
-    .split + .split { border-top: 1px solid var(--border); }
-    .split p { margin: 0 0 14px; color: var(--muted); }
-
-    .mini-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .mini-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 7px 0;
-      border-bottom: 1px solid #edf2f7;
-      font-size: 0.9rem;
-    }
-
-    .mini-row:last-child { border-bottom: 0; font-weight: 700; color: var(--primary); }
-
-    /* Tarifs */
-    .pricing-box {
-      max-width: 500px;
-      margin: 0 auto;
-      background: #fff;
-      border: 2px solid var(--primary);
-      border-radius: 18px;
-      padding: 26px;
-      box-shadow: 0 12px 28px rgba(15, 76, 129, 0.08);
-    }
-
-    .price-val {
-      font-size: 2.2rem;
-      font-weight: 800;
-      margin: 6px 0;
-    }
-
-    .price-val small {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .check-list {
-      list-style: none;
-      padding: 0;
-      margin: 16px 0 20px;
-      display: grid;
-      gap: 8px;
-      font-size: 0.94rem;
-    }
-
-    .check-list li::before {
-      content: "✓ ";
-      color: var(--ok);
-      font-weight: 800;
-    }
-
-    /* Éditeur de devis existant */
-    .app-shell {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 36px 16px 24px;
-    }
-
-    .app-shell section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 8px 0 4px; }
-
-    input, textarea, select {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 1rem;
-      background: #fff;
-    }
-
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-    .line {
-      display: grid;
-      grid-template-columns: 2fr 0.7fr 0.9fr 0.8fr auto;
-      gap: 6px;
-      margin-bottom: 8px;
-      align-items: center;
-    }
-
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .totals { text-align: right; font-size: 1rem; line-height: 1.6; margin-top: 10px; }
-    .totals strong { font-size: 1.15rem; color: var(--primary); }
-    .note { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
-    .logo-preview { max-height: 54px; margin-top: 8px; display: none; border-radius: 6px; }
-
-    #paywall {
-      display: none;
-      background: #eef5fc;
-      border: 1px solid #b8d3ee;
-      border-radius: 10px;
-      padding: 14px;
-      margin-top: 12px;
-    }
-
-    /* Footer */
-    .site-footer {
-      background: #fff;
-      border-top: 1px solid var(--border);
-      padding: 36px 0 28px;
-      margin-top: 24px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    .site-footer h4 { margin: 0 0 8px; color: var(--text); font-size: 0.92rem; }
-    .site-footer a { display: block; color: var(--muted); text-decoration: none; margin-bottom: 6px; }
-    .site-footer a:hover { color: var(--primary); }
-
-    #printView { display: none; }
-
-    @media (max-width: 600px) {
-      .grid { grid-template-columns: 1fr; }
-      .line { grid-template-columns: 1fr 1fr; }
-      .line input:first-child { grid-column: 1 / -1; }
-    }
-
-    @media (min-width: 820px) {
-      .nav-links { display: flex; }
-      .hero { padding: 48px 0 58px; }
-      .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 38px; }
-      .grid-3 { grid-template-columns: repeat(3, 1fr); }
-      .split { grid-template-columns: 1fr 1fr; gap: 40px; }
-      .split.reverse .split-media { order: -1; }
-      .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
-    }
-
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    header.hero { background: linear-gradient(135deg, #0f2557, #1d4ed8 65%, #2563eb); color: #fff; padding: 44px 0; border-bottom: 4px solid var(--accent); }
+    .hero h1 { font-size: clamp(1.65rem, 3vw, 2.35rem); margin-bottom: 8px; }
+    .hero p { opacity: 0.92; max-width: 760px; margin-bottom: 18px; }
+    .btn { display: inline-block; padding: 9px 15px; border-radius: 9px; border: none; font-weight: 600; font-size: 0.9rem; cursor: pointer; text-decoration: none; background: var(--primary); color: #fff; }
+    .btn:hover { background: var(--dark); }
+    .btn-light { background: #fff; color: var(--dark); margin-right: 8px; }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; background: var(--soft); color: var(--dark); }
+    main { padding: 34px 0 60px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .filter-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); font-weight: 600; cursor: pointer; }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; margin-bottom: 40px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 6px 18px rgba(29, 78, 216, 0.06); }
+    .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .trade-logo { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
+    .trade-logo svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .hidden { display: none !important; }
+    .badge { display: inline-block; background: var(--soft); color: var(--dark); font-size: 0.73rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-bottom: 2px; }
+    .card h2 { font-size: 1.15rem; line-height: 1.2; }
+    .price-list { list-style: none; border-top: 1px solid var(--border); margin-bottom: 12px; }
+    .price-list li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 0.85rem; }
+    .quote-section { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; box-shadow: 0 6px 18px rgba(29, 78, 216, 0.06); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; margin: 12px 0; }
+    label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 3px; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #c3d2ea; border-radius: 8px; font: inherit; font-size: 0.9rem; background: #fff; color: var(--text); }
+    .lines-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--border); border-radius: 10px; }
+    table.quote-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    table.quote-table th, table.quote-table td { padding: 7px 9px; border-bottom: 1px solid var(--border); text-align: left; }
+    table.quote-table th { background: var(--soft); color: var(--dark); }
+    table.quote-table td.num, table.quote-table th.num { text-align: right; white-space: nowrap; }
+    .panel { background: #f1f6fe; border: 1px solid #bfd3f5; border-radius: 10px; padding: 14px; margin: 12px 0; }
+    .estimate-box { background: var(--soft); border: 1px solid #bfd3f5; border-radius: 10px; padding: 14px 16px; margin: 14px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .quote-result { margin-top: 20px; padding: 22px; border: 1px solid var(--border); border-radius: 10px; background: #fff; display: none; }
+    .quote-result.visible { display: block; }
+    .legal-box { font-size: 0.8rem; color: #364760; background: #edf3fd; border-left: 3px solid var(--primary); padding: 9px 12px; border-radius: 6px; margin: 9px 0; }
+    .coupon-box { font-size: 0.8rem; color: #24354d; border: 1.5px dashed #1d4ed8; border-radius: 8px; padding: 11px 13px; margin: 14px 0; background: #f9fbff; page-break-inside: avoid; }
+    .sig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 12px 0; font-size: 0.82rem; }
+    .sig-box { border: 1px dashed #9fb6de; border-radius: 8px; padding: 10px; min-height: 68px; background: #fff; }
     @media print {
-      body { background: #fff; padding: 0; }
-      #editor { display: none; }
-      #printView { display: block; padding: 16px; }
-      #printView table { width: 100%; border-collapse: collapse; margin-top: 16px; }
-      #printView th, #printView td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-      #printView th.num, #printView td.num { text-align: right; }
-      .print-logo { max-height: 60px; margin-bottom: 8px; }
+      header.hero, .filters, .grid, #devisForm, .no-print { display: none !important; }
+      .quote-section, .quote-result { border: none; box-shadow: none; padding: 0; background: #fff; }
     }
   </style>
 </head>
 <body>
-  <div id="editor">
-    <header class="topbar">
-      <div class="container nav">
-        <a class="brand" href="#">Devis Express</a>
-        <nav class="nav-links" aria-label="Navigation principale">
-          <a href="#fonctionnalites">Fonctionnalités</a>
-          <a href="#tarifs">Tarifs</a>
-          <a href="#apropos">À propos</a>
-          <a href="#creer-devis">Éditeur</a>
-        </nav>
-        <div class="nav-actions">
-          <a class="btn-link btn-outline" id="heroPayLink" href="#" target="_blank" rel="noopener">Passer Pro</a>
-          <a class="btn-link btn-primary" href="#creer-devis">Commencer</a>
-        </div>
-      </div>
-    </header>
-<style>
-  .dx-hero-joli {
-    max-width: 1120px;
-    margin: 18px auto 24px;
-    padding: 24px 20px;
-    border-radius: 20px;
-    background: linear-gradient(135deg, #0b1f4b 0%, #1d4ed8 55%, #0284c7 100%);
-    color: #ffffff;
-    box-shadow: 0 14px 32px rgba(11, 31, 75, 0.28);
-    font-family: inherit;
-  }
-  .dx-hero-pill {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: rgba(186, 230, 253, 0.2);
-    border: 1px solid rgba(186, 230, 253, 0.35);
-    color: #e0f2fe;
-    font-size: 0.78rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-  }
-  .dx-hero-joli h2 {
-    margin: 0 0 8px;
-    font-size: 1.55rem;
-    line-height: 1.25;
-  }
-  .dx-hero-joli p {
-    margin: 0 0 18px;
-    color: #dbeafe;
-    font-size: 0.95rem;
-    max-width: 620px;
-  }
-  .dx-galerie-metiers {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 12px;
-  }
-  .dx-vignette {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(191, 219, 254, 0.3);
-    border-radius: 14px;
-    overflow: hidden;
-    text-decoration: none;
-    color: #ffffff;
-    transition: transform 0.18s ease, background 0.18s ease;
-  }
-  .dx-vignette:hover {
-    transform: translateY(-3px);
-    background: rgba(255, 255, 255, 0.22);
-  }
-  .dx-vignette svg {
-    display: block;
-    width: 100%;
-    height: 92px;
-  }
-  .dx-vignette strong {
-    display: block;
-    padding: 9px 10px;
-    font-size: 0.88rem;
-  }  body {
-    background: #f3f6f9;
-    color: #243444;
-  }
-  .topbar {
-    background: rgba(250, 251, 252, 0.96);
-    border-bottom: 1px solid #d7e0e8;
-  }
-  .brand,
-  h1, h2, h3, h4 {
-    color: #2c3e50;
-  }
-  .nav-links a:hover,
-  footer a:hover {
-    color: #415a77;
-  }
-  .btn-primary,
-  button.primary,
-  [type="submit"] {
-    background: #415a77;
-    border-color: #415a77;
-    color: #f4f6f8;
-  }
-  .btn-primary:hover,
-  button.primary:hover,
-  [type="submit"]:hover {
-    background: #334860;
-  }
-  .btn-outline {
-    border-color: #98adc2;
-    color: #354b63;
-    background: #fafbfc;
-  }
-  .banner {
-    background: #e9eff5;
-    border: 1px solid #cfdbe6;
-    color: #2c3e50;
-  }
-  section {
-    border-color: #d7e0e8;
-  }
-  input:focus,
-  select:focus,
-  textarea:focus {
-    outline: none;
-    border-color: #5c7692;
-    box-shadow: 0 0 0 3px rgba(92, 118, 146, 0.16);
-  }
-  footer {
-    background: #e9eff4;
-    border-top: 1px solid #cfdbe6;
-    color: #354b63;
-  }
-
-</style>
-
-<section class="dx-hero-joli">
-  <span class="dx-hero-pill">Multi-métiers • Sans limite géographique</span>
-  <h2>Vos devis pros clairs et chiffrés en quelques clics</h2>
-  <p>Transport, mélanges, évacuation, frais de déchetterie et main-d'œuvre réunis au même endroit pour tous les artisans.</p>
-
-  <div class="dx-galerie-metiers">
-    <a class="dx-vignette" href="#dx-calculateur-metiers">
-      <svg viewBox="0 0 240 120" xmlns="http://w3.org">
-        <rect width="240" height="120" fill="#e0f2fe"/>
-        <circle cx="195" cy="28" r="18" fill="#7dd3fc"/>
-        <path d="M0 88 Q70 64 140 86 T240 80 L240 120 L0 120 Z" fill="#0284c7"/>
-        <path d="M0 98 Q90 82 180 100 T240 94 L240 120 L0 120 Z" fill="#1e3a8a"/>
-        <rect x="46" y="54" width="10" height="34" rx="4" fill="#172554"/>
-        <circle cx="51" cy="44" r="22" fill="#2563eb"/>
-        <circle cx="96" cy="78" r="14" fill="#38bdf8"/>
-      </svg>
-      <strong>Paysagiste</strong>
-    </a>
-
-    <a class="dx-vignette" href="#dx-calculateur-metiers">
-      <svg viewBox="0 0 240 120" xmlns="http://w3.org">
-        <rect width="240" height="120" fill="#dbeafe"/>
-        <rect x="0" y="92" width="240" height="28" fill="#93c5fd"/>
-        <rect x="34" y="42" width="106" height="48" rx="6" fill="#2563eb"/>
-        <path d="M140 54 H182 L198 72 V90 H140 Z" fill="#0f172a"/>
-        <rect x="150" y="60" width="26" height="14" rx="3" fill="#bae6fd"/>
-        <circle cx="68" cy="92" r="12" fill="#172554"/>
-        <circle cx="174" cy="92" r="12" fill="#172554"/>
-        <rect x="52" y="24" width="28" height="18" rx="3" fill="#38bdf8"/>
-        <rect x="86" y="28" width="26" height="14" rx="3" fill="#0284c7"/>
-      </svg>
-      <strong>Débarras &amp; Tri</strong>
-    </a>
-
-    <a class="dx-vignette" href="#dx-calculateur-metiers">
-      <svg viewBox="0 0 240 120" xmlns="http://w3.org">
-        <rect width="240" height="120" fill="#eff6ff"/>
-        <path d="M0 95 Q120 78 240 95 V120 H0 Z" fill="#60a5fa"/>
-        <rect x="108" y="48" width="18" height="52" rx="5" fill="#172554"/>
-        <circle cx="117" cy="40" r="28" fill="#1d4ed8"/>
-        <circle cx="92" cy="48" r="18" fill="#3b82f6"/>
-        <circle cx="144" cy="50" r="18" fill="#0284c7"/>
-      </svg>
-      <strong>Élagage</strong>
-    </a>
-
-    <a class="dx-vignette" href="#dx-calculateur-metiers">
-      <svg viewBox="0 0 240 120" xmlns="http://w3.org">
-        <rect width="240" height="120" fill="#dbeafe"/>
-        <polygon points="0,120 85,78 240,78 240,120" fill="#64748b"/>
-        <polygon points="118,120 155,78 240,78 240,120" fill="#f0f9ff"/>
-        <line x1="48" y1="62" x2="128" y2="92" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="142" cy="90" r="7" fill="#38bdf8"/>
-        <circle cx="154" cy="82" r="5" fill="#7dd3fc"/>
-      </svg>
-      <strong>Nettoyage extérieur</strong>
-    </a>
-  </div>
-</section>
-
+  <header class="hero">
     <div class="container">
-      <div class="banner" id="trialBanner"></div>
+      <h1>Nos 9 corps de métiers & devis complets prêts à imprimer</h1>
+      <p>Devis multi-postes modifiables (main-d'œuvre, matériaux, engins, déchets, déplacement), taux horaire TTC, clauses déménagement (10 jours calendaires + plafond par objet), mentions B2B (40 €) et coupon de rétractation de 14 jours.</p>
+      <a href="#catalogue" class="btn btn-light">Choisir un métier</a>
+      <a href="#devis" class="btn">Ouvrir le devis complet</a>
     </div>
+  </header>
 
-    <!-- Hero complet responsive -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="pill">Devis Express • Artisans &amp; pros</span>
-          <h1>Vos devis propres et prêts à signer en 2 minutes.</h1>
-          <p class="lead">
-            Fini les brouillons le soir après le chantier. Créez un devis clair avec vos mentions pro,
-            TVA et signature client directement sur téléphone, tablette ou ordinateur.
-          </p>
-          <div class="cta-row">
-            <a class="btn-link btn-primary" href="#creer-devis">Créer mon premier devis →</a>
-            <a class="btn-link btn-outline" href="#tarifs">Voir l'offre Pro (25 € / mois)</a>
+  <main class="container">
+    <div class="filters" id="catalogue">
+      <button class="filter-btn active" data-filter="all">Tous (9)</button>
+      <button class="filter-btn" data-filter="exterieur">Jardin & Arbres</button>
+      <button class="filter-btn" data-filter="debarras">Débarras, Déménagement & Nettoyage</button>
+      <button class="filter-btn" data-filter="batiment">Maçonnerie, Électricité & Rénovation</button>
+    </div>
+    <section class="grid" id="cardsGrid"></section>
+
+    <section class="quote-section" id="devis">
+      <h2>Devis complet multi-postes (particulier & professionnel)</h2>
+      <form id="devisForm">
+        <div class="form-grid">
+          <div><label for="tradeSelect">Corps de métier</label><select id="tradeSelect"></select></div>
+          <div><label for="companyName">Raison sociale & forme</label><input id="companyName" required></div>
+          <div><label for="companySiret">SIRET / RCS ou RM</label><input id="companySiret" required></div>
+          <div><label for="companyVatNum">N° TVA intracommunautaire</label><input id="companyVatNum" required></div>
+        </div>
+        <div class="form-grid">
+          <div><label for="companyAddress">Adresse siège</label><input id="companyAddress" required></div>
+          <div><label for="companyPhone">Tél. / E-mail pro</label><input id="companyPhone" required></div>
+          <div><label for="companyInsurance">Assurance, assureur & zone couverte</label><input id="companyInsurance" required></div>
+          <div><label for="companyMediator">Médiateur de la consommation</label><input id="companyMediator" required></div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label for="clientType">Type de client</label>
+            <select id="clientType">
+              <option value="particulier">Particulier (consommateur)</option>
+              <option value="pro">Professionnel / Entreprise (B2B)</option>
+            </select>
           </div>
-          <div class="chip-row">
-            <span class="chip">3 devis offerts</span>
-            <span class="chip">TVA 0 / 5,5 / 10 / 20 % ou art. 293 B</span>
-            <span class="chip">Dictée vocale mobile</span>
-            <span class="chip">Signature tactile</span>
+          <div><label for="clientName">Nom / Raison sociale client</label><input id="clientName" placeholder="Camille Laurent" required></div>
+          <div><label for="clientEmail">Tél. / E-mail client</label><input id="clientEmail" placeholder="06 00 00 00 00" required></div>
+          <div><label for="clientAddress">Adresse client</label><input id="clientAddress" placeholder="14 rue Victor Hugo, 92100 Boulogne" required></div>
+        </div>
+        <div class="form-grid">
+          <div><label for="siteAddress">Adresse chantier (si différente)</label><input id="siteAddress" placeholder="Identique à l'adresse client"></div>
+          <div><label for="startDate">Début prévisionnel</label><input type="date" id="startDate"></div>
+          <div><label for="durationText">Durée estimée</label><input id="durationText" value="2 jours ouvrés" required></div>
+          <div><label for="hourlyRateHt">Taux horaire main-d'œuvre HT (€/h)</label><input type="number" id="hourlyRateHt" min="0" step="1" value="58" required></div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label for="vatRate">Régime / Taux de TVA</label>
+            <select id="vatRate">
+              <option value="20">20 % (taux normal)</option>
+              <option value="10">10 % (rénovation logement &gt; 2 ans)</option>
+              <option value="5.5">5,5 % (rénovation énergétique éligible)</option>
+              <option value="0">Franchise en base (art. 293 B du CGI)</option>
+            </select>
+          </div>
+          <div><label for="depositRate">Acompte à la commande (%)</label><input type="number" id="depositRate" min="0" max="50" step="5" value="30" required></div>
+          <div><label for="paymentMode">Mode de règlement</label><input id="paymentMode" value="Virement bancaire, chèque ou CB" required></div>
+          <div>
+            <label for="signingPlace">Lieu de signature</label>
+            <select id="signingPlace">
+              <option value="hors">Hors établissement (domicile client — rétractation 14 j)</option>
+              <option value="agence">Dans les locaux de l'entreprise</option>
+            </select>
           </div>
         </div>
 
-        <aside class="pdf-mock" aria-label="Aperçu d'un devis PDF">
-          <div class="pdf-mock-head">
+        <div id="movingFields" class="panel hidden">
+          <strong>Informations obligatoires déménagement (arrêté du 27 avril 2010)</strong>
+          <div class="form-grid">
+            <div><label for="moveFrom">Adresse chargement</label><input id="moveFrom" placeholder="12 rue de la Paix, 75002 Paris"></div>
+            <div><label for="moveTo">Adresse livraison</label><input id="moveTo" placeholder="45 av. Jean Jaurès, 92100 Boulogne"></div>
+            <div><label for="moveDistance">Distance aller (km)</label><input type="number" id="moveDistance" min="1" value="18"></div>
             <div>
-              <div style="display:inline-block;background:#0f4c81;color:#fff;font-weight:800;font-size:11px;padding:4px 8px;border-radius:6px;margin-bottom:6px;">
-                ATELIER MARTIN BÂTIMENT
-              </div>
-              <div style="color:#475569;line-height:1.4;">
-                Plomberie &amp; rénovation intérieure<br />
-                14 rue des Artisans, 77100 Meaux<br />
-                SIRET 894 210 532 00018 • 06 12 34 56 78
-              </div>
+              <label for="moveTripType">Type de voyage</label>
+              <select id="moveTripType">
+                <option>Voyage spécial (camion dédié)</option>
+                <option>Voyage organisé (groupage)</option>
+              </select>
             </div>
-            <div style="text-align:right;white-space:nowrap;">
-              <div style="font-size:10px;text-transform:uppercase;color:#64748b;font-weight:700;">Aperçu PDF</div>
-              <div style="font-size:14px;font-weight:800;color:#0f4c81;">DEVIS N° 2026-014</div>
-              <div style="color:#475569;line-height:1.4;">Valable 30 jours</div>
-            </div>
+            <div><label for="moveLoadDate">Date chargement</label><input type="date" id="moveLoadDate"></div>
+            <div><label for="moveDeliverDate">Date livraison</label><input type="date" id="moveDeliverDate"></div>
+            <div><label for="moveDeclaredValue">Valeur globale déclarée (€)</label><input type="number" id="moveDeclaredValue" min="0" step="100" value="18000"></div>
+            <div><label for="moveMaxItem">Plafond par objet (€)</label><input type="number" id="moveMaxItem" min="0" step="50" value="1500"></div>
           </div>
+        </div>
 
-          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:9px;margin-bottom:10px;">
-            <strong>Mme Claire Dupont</strong> — Rénovation salle de bain (6 m²)
-          </div>
-
-          <table>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+          <strong style="font-size:0.92rem;">Postes détaillés du devis (modifiables directement)</strong>
+          <button type="button" class="btn btn-sm" id="addLineBtn">+ Ajouter une ligne</button>
+        </div>
+        <div class="lines-wrap">
+          <table class="quote-table">
             <thead>
               <tr>
-                <th>Désignation</th>
-                <th class="num">Qté</th>
-                <th class="num">PU HT</th>
-                <th class="num">Total HT</th>
+                <th>Désignation précise (main-d'œuvre, matériaux, engin, déchets)</th>
+                <th style="width:90px;">Unité</th>
+                <th class="num" style="width:90px;">Qté</th>
+                <th class="num" style="width:115px;">PU HT (€)</th>
+                <th class="num" style="width:115px;">Total HT</th>
+                <th style="width:46px;"></th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>Dépose sanitaires &amp; évacuation</td>
-                <td class="num">1 ens</td>
-                <td class="num">420,00 €</td>
-                <td class="num"><strong>420,00 €</strong></td>
-              </tr>
-              <tr>
-                <td>Receveur extra-plat + paroi verre</td>
-                <td class="num">1 ens</td>
-                <td class="num">1 180,00 €</td>
-                <td class="num"><strong>1 180,00 €</strong></td>
-              </tr>
-              <tr>
-                <td>Pose, raccordements &amp; joints</td>
-                <td class="num">12 h</td>
-                <td class="num">57,50 €</td>
-                <td class="num"><strong>690,00 €</strong></td>
-              </tr>
-            </tbody>
+            <tbody id="linesBody"></tbody>
           </table>
+        </div>
 
-          <div style="margin-left:auto;max-width:220px;line-height:1.6;">
-            <div style="display:flex;justify-content:space-between;"><span>Total HT</span><strong>2 290,00 €</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>TVA (10 %)</span><span>229,00 €</span></div>
-            <div style="display:flex;justify-content:space-between;border-top:1.5px solid #0f4c81;padding-top:4px;margin-top:4px;color:#0f4c81;font-size:13px;">
-              <strong>Net à payer TTC</strong><strong>2 519,00 €</strong>
-            </div>
-          </div>
-        </aside>
-      </div>
+        <label for="notes">Conditions d'accès, stationnement ou précisions techniques</label>
+        <textarea id="notes" rows="2" placeholder="Étage, ascenseur, largeur portail, autorisation voirie benne, coupure tableau..."></textarea>
+
+        <div class="estimate-box">
+          <div id="estimateBreakdown" style="font-size:0.88rem;"></div>
+          <strong id="estimateTotal" style="font-size:1.25rem;color:var(--dark);">0,00 € TTC</strong>
+        </div>
+        <button type="submit" class="btn">Générer le devis complet A4 + coupon détachable</button>
+      </form>
+      <div class="quote-result" id="quoteResult"></div>
     </section>
+  </main>
 
-    <!-- 3 atouts -->
-    <section id="fonctionnalites" class="band band-white">
-      <div class="container">
-        <div class="band-head">
-          <h2>Tout ce qu'il faut pour gérer votre activité d'artisan</h2>
-          <p>Plombiers, Électriciens, Maçons, Peintres, Menuisiers, Paysagistes, Entreprises de débarras et tous corps de métier.</p>
-
-        </div>
-        <div class="grid-3">
-          <article class="info-card">
-            <h3>1. Fiche artisan mémorisée</h3>
-            <p>Nom, SIRET, coordonnées, logo et régime de TVA restent enregistrés sur votre appareil.</p>
-          </article>
-          <article class="info-card">
-            <h3>2. Tarifs favoris &amp; dictée vocale</h3>
-            <p>Ajoutez vos prestations habituelles en 1 clic ou dictez le détail du chantier à la voix.</p>
-          </article>
-          <article class="info-card">
-            <h3>3. PDF propre &amp; signature client</h3>
-            <p>Totaux HT/TVA/TTC, acompte et signature « Bon pour accord » intégrés avant impression PDF.</p>
-          </article>
-        </div>
-
-        <div class="split" style="margin-top:20px;">
-          <div>
-            <h3>Créez un devis conforme en 2 minutes</h3>
-            <p>Gérez les taux de TVA à 0 %, 5,5 %, 10 % ou 20 % ainsi que la franchise en base (article 293 B du CGI), avec logo et calcul automatique de l'acompte.</p>
-            <a class="btn-link btn-primary" href="#creer-devis">Ouvrir l'éditeur</a>
-          </div>
-          <div class="split-media mini-box">
-            <div class="mini-row"><span>Main-d'œuvre</span><span>110,00 € HT</span></div>
-            <div class="mini-row"><span>Fournitures</span><span>120,00 € HT</span></div>
-            <div class="mini-row"><span>Acompte (30 %)</span><span>Calculé automatiquement</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tarifs -->
-    <section id="tarifs" class="band">
-      <div class="container">
-        <div class="band-head">
-          <h2>Tarifs simples et transparents</h2>
-          <p>Testez 3 devis gratuitement sans carte bancaire, puis passez en illimité sans engagement.</p>
-        </div>
-        <div class="pricing-box">
-          <h3>Devis Express Pro</h3>
-          <div class="price-val">25 € <small>/ mois sans engagement</small></div>
-          <p class="note" style="margin:0;">Essai gratuit de 2 jours avant facturation</p>
-          <ul class="check-list">
-            <li>Devis illimités sur téléphone et ordinateur</li>
-            <li>Logo, mentions pro, TVA multi-taux ou art. 293 B</li>
-            <li>Tarifs favoris en 1 tap et dictée vocale</li>
-            <li>Signature client « Bon pour accord » et export PDF</li>
-          </ul>
-          <a class="btn-link btn-primary" id="pricingPayLink" style="width:100%;" target="_blank" rel="noopener">Démarrer l'essai 2 jours →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- À propos -->
-    <section id="apropos" class="band band-white">
-      <div class="container">
-        <div class="band-head">
-          <h2>À propos de Devis Express</h2>
-          <p>Conçu pour éviter les soirées passées sur la paperasse après le chantier.</p>
-        </div>
-        <div class="grid-3">
-          <article class="info-card">
-            <h3>Notre mission</h3>
-            <p>Permettre à chaque artisan de chiffrer et faire signer un devis clair en 2 minutes, sans formation.</p>
-          </article>
-          <article class="info-card">
-            <h3>Nos valeurs</h3>
-            <p>Simplicité, rapidité sur le terrain et transparence tarifaire sans engagement.</p>
-          </article>
-          <article class="info-card">
-            <h3>Multi-écrans</h3>
-            <p>Une interface fluide sur téléphone en déplacement comme sur grand écran au bureau.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Application complète existante -->
-    <main class="app-shell" id="creer-devis">
-      <section>
-        <h2>1. Ma fiche artisan (sauvegardée sur l’appareil)</h2>
-        <div class="grid">
-          <div>
-            <label for="proName">Nom / Entreprise</label>
-            <input id="proName" placeholder="Ex. Plomberie Martin" />
-          </div>
-          <div>
-            <label for="proSiret">SIRET</label>
-            <input id="proSiret" placeholder="14 chiffres" />
-          </div>
-          <div>
-            <label for="proAddress">Adresse</label>
-            <input id="proAddress" placeholder="Rue, code postal, ville" />
-          </div>
-          <div>
-            <label for="proPhone">Téléphone / E-mail</label>
-            <input id="proPhone" placeholder="06 00 00 00 00" />
-          </div>
-        </div>
-        <div class="grid">
-          <div>
-            <label for="vatMode">Régime de TVA</label>
-            <select id="vatMode">
-              <option value="standard">Assujetti à la TVA (par ligne)</option>
-              <option value="franchise">TVA non applicable, art. 293 B du CGI</option>
-            </select>
-          </div>
-          <div>
-            <label for="logoInput">Logo de l’entreprise (optionnel)</label>
-            <input id="logoInput" type="file" accept="image/*" />
-            <img id="logoPreview" class="logo-preview" alt="Logo artisan" />
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <h2>2. Client et chantier</h2>
-        <div class="grid">
-          <div>
-            <label for="quoteNum">Numéro du devis</label>
-            <input id="quoteNum" />
-          </div>
-          <div>
-            <label for="validDays">Validité (jours)</label>
-            <input id="validDays" type="number" min="1" value="30" />
-          </div>
-          <div>
-            <label for="clientName">Nom du client</label>
-            <input id="clientName" placeholder="Ex. Mme Dupont" />
-          </div>
-          <div>
-            <label for="clientAddress">Adresse du chantier</label>
-            <input id="clientAddress" placeholder="Adresse complète" />
-          </div>
-        </div>
-        <label for="voiceNotes">Description rapide (dictée vocale ou clavier)</label>
-        <textarea id="voiceNotes" rows="2" placeholder="Ex. Remplacement chauffe-eau 200 L et 3 h de main-d'œuvre"></textarea>
-        <div class="actions">
-          <button type="button" class="btn-soft" id="dictateBtn">Dicter à la voix</button>
-        </div>
-        <p class="note" id="voiceStatus">Sur téléphone, vous pouvez aussi utiliser le micro du clavier.</p>
-      </section>
-<style>
-  .dx-metiers-bloc {
-    margin: 28px 0;
-    padding: 24px;
-    border-radius: 16px;
-    background: linear-gradient(180deg, #f8faf8 0%, #ffffff 100%);
-    border: 1px solid #dce5de;
-    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
-    font-family: inherit;
-  }
-  .dx-metiers-bloc h2 {
-    margin: 0 0 6px;
-    font-size: 1.35rem;
-  }
-  .dx-metiers-sous {
-    margin: 0 0 18px;
-    color: #4b5563;
-    font-size: 0.94rem;
-  }
-  .dx-metiers-grille {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-  .dx-metier-carte {
-    text-align: left;
-    padding: 14px;
-    border-radius: 12px;
-    border: 1px solid #d1d5db;
-    background: #ffffff;
-    cursor: pointer;
-    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-  .dx-metier-carte:hover {
-    transform: translateY(-2px);
-    border-color: #166534;
-    box-shadow: 0 6px 16px rgba(22, 101, 52, 0.08);
-  }
-  .dx-metier-carte.active {
-    border-color: #166534;
-    background: #f0fdf4;
-    box-shadow: 0 0 0 2px rgba(22, 101, 52, 0.15);
-  }
-  .dx-metier-badge {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: #166534;
-    background: #dcfce7;
-    padding: 2px 8px;
-    border-radius: 999px;
-    margin-bottom: 6px;
-  }
-  .dx-metier-carte strong {
-    display: block;
-    font-size: 1rem;
-    color: #111827;
-    margin-bottom: 4px;
-  }
-  .dx-metier-carte span {
-    display: block;
-    font-size: 0.82rem;
-    color: #4b5563;
-  }
-    .dx-calc-table {
-    width: 100%;
-    min-width: 620px;
-    border-collapse: collapse;
-    margin-bottom: 14px;
-    font-size: 0.9rem;
-  }
-  .dx-calc-table th,
-  .dx-calc-table td {
-    padding: 8px 6px;
-    border-bottom: 1px solid #e5e7eb;
-    text-align: left;
-    white-space: nowrap;
-  }
-  .dx-calc-table td:first-child {
-    white-space: normal;
-    min-width: 170px;
-  }
-  .dx-calc-table input,
-  .dx-calc-table select {
-    width: 78px;
-    min-width: 72px;
-    padding: 7px 8px;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    font: inherit;
-    box-sizing: border-box;
-  }
-
-  
-  .dx-calc-pied {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-top: 8px;
-  }
-  .dx-calc-total {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #166534;
-  }
-  .dx-calc-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .dx-btn-vert {
-    background: #166534;
-    color: #ffffff;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 16px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .dx-btn-clair {
-    background: #dcfce7;
-    color: #166534;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 14px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .dx-calc-msg {
-    width: 100%;
-    font-size: 0.85rem;
-    color: #166534;
-    font-weight: 600;
-  }  html,
-  body,
-  #editor {
-    background: #edf2f7 !important;
-  }
-  main > section > div > div,
-  .container > div > div,
-  [class*="card"],
-  [class*="feature"],
-  [class*="plan"],
-  [class*="pricing"],
-  .dx-metiers-bloc {
-    background: #f6f9fc !important;
-    border-color: #cbd8e6 !important;
-  }
-  .dx-metier-carte {
-    background: #ffffff !important;
-    border-color: #cbd8e6 !important;
-  }
-  .dx-metier-carte.active {
-    background: #e5eef7 !important;
-    border-color: #3d5a78 !important;
-  }
-  .dx-metier-badge,
-  .dx-btn-clair {
-    background: #e2ebf4 !important;
-    color: #2b445e !important;
-  }
-  .dx-btn-vert {
-    background: #3d5a78 !important;
-    color: #f8fafc !important;
-  }
-  .dx-calc-total,
-  .dx-calc-msg {
-    color: #2b445e !important;
-  }
-
-</style>
-
-<section class="dx-metiers-bloc" id="dx-calculateur-metiers">
-  <h2>Calculateur rapide par métier (artisans de partout)</h2>
-  <p class="dx-metiers-sous">
-    Choisissez une spécialité, ajustez les quantités et vos propres prix unitaires HT, puis injectez les lignes dans le devis.
-  </p>
-
-  <div class="dx-metiers-grille" id="dx-metiers-grille"></div>
-
-  <div style="overflow-x:auto;">
-    <table class="dx-calc-table">
-      <thead>
-        <tr>
-          <th>Poste</th>
-          <th>Qté</th>
-          <th>Unité</th>
-          <th>PU HT (€)</th>
-          <th>TVA</th>
-          <th>Total HT</th>
-        </tr>
-      </thead>
-      <tbody id="dx-calc-lignes"></tbody>
-    </table>
-  </div>
-
-  <div class="dx-calc-pied">
-    <div class="dx-calc-total" id="dx-calc-total">Total HT : 0,00 €</div>
-    <div class="dx-calc-actions">
-      <button type="button" class="dx-btn-vert" id="dx-inserer-devis">
-        + Ajouter ces lignes au devis
-      </button>
-      <button type="button" class="dx-btn-clair" id="dx-copier-lignes">
-        Copier le détail
-      </button>
-    </div>
-    <div class="dx-calc-msg" id="dx-calc-msg" aria-live="polite"></div>
-  </div>
-</section>
-
-<script>
-  (() => {
-    const euro = (n) => new Intl.NumberFormat('fr-FR', {
-      style: 'currency',
-      currency: 'EUR'
-    }).format(n);
-
-    const MODELES_METIERS = {
-      paysagiste: {
-        badge: 'Extérieurs',
-        nom: 'Paysagiste',
-        resume: 'Préparation de sol, mélanges, paillage, évacuation déchets verts et transport.',
-        postes: [
-          { label: 'Préparation de terrain & plantation', qte: 50, unite: 'm²', pu: 12, tva: 20 },
-          { label: 'Mélange terre végétale / compost', qte: 2, unite: 'm³', pu: 55, tva: 20 },
-          { label: 'Fourniture & pose paillage', qte: 1, unite: 'm³', pu: 75, tva: 20 },
-          { label: 'Évacuation déchets verts / plateforme', qte: 2, unite: 'm³', pu: 35, tva: 20 },
-          { label: 'Transport & déplacement aller-retour', qte: 25, unite: 'km', pu: 1.2, tva: 20 }
-        ]
-      },
-      debarras: {
-        badge: 'Tri & enlèvement',
-        nom: 'Entreprise de débarras',
-        resume: 'Manutention, étages, transport camion, frais de déchetterie et reprise.',
-        postes: [
-          { label: 'Manutention, tri & chargement', qte: 12, unite: 'm³', pu: 30, tva: 20 },
-          { label: 'Majoration accès / étages sans ascenseur', qte: 12, unite: 'm³', pu: 15, tva: 20 },
-          { label: 'Frais de déchetterie professionnelle', qte: 12, unite: 'm³', pu: 32, tva: 20 },
-          { label: 'Transport camion aller-retour', qte: 30, unite: 'km', pu: 1.4, tva: 20 },
-          { label: 'Balayage & remise au propre', qte: 1, unite: 'ens', pu: 80, tva: 20 },
-          { label: 'Déduction valorisation / reprise objets', qte: 1, unite: 'ens', pu: 0, tva: 20 }
-        ]
-      },
-      elagueur: {
-        badge: 'Arbres',
-        nom: 'Élagueur grimpeur',
-        resume: 'Élagage, abattage, broyage des branches et évacuation du bois.',
-        postes: [
-          { label: 'Élagage / taille raisonnée', qte: 2, unite: 'u', pu: 140, tva: 20 },
-          { label: 'Broyage & évacuation des branches', qte: 2, unite: 'm³', pu: 38, tva: 20 },
-          { label: 'Transport matériel', qte: 20, unite: 'km', pu: 1.2, tva: 20 }
-        ]
-      },
-      nettoyage: {
-        badge: 'Remise au propre',
-        nom: 'Nettoyage extérieur',
-        resume: 'Haute pression, mélange anti-mousse et fin de chantier.',
-        postes: [
-          { label: 'Nettoyage haute pression allées / terrasse', qte: 80, unite: 'm²', pu: 5.5, tva: 20 },
-          { label: 'Mélange traitement anti-mousse', qte: 80, unite: 'm²', pu: 3, tva: 20 },
-          { label: 'Transport & déplacement', qte: 20, unite: 'km', pu: 1.1, tva: 20 }
-        ]
-      },
-      macon: {
-        badge: 'Maçonnerie légère',
-        nom: 'Maçon paysager',
-        resume: 'Dallage, murets, mélange sable/gravier/ciment et gravats.',
-        postes: [
-          { label: 'Pose dallage / pavage / bordures', qte: 25, unite: 'm²', pu: 42, tva: 10 },
-          { label: 'Mélange sable / gravier / ciment', qte: 2, unite: 'm³', pu: 115, tva: 10 },
-          { label: 'Évacuation gravats', qte: 1.5, unite: 'm³', pu: 46, tva: 10 },
-          { label: 'Transport matériaux', qte: 25, unite: 'km', pu: 1.3, tva: 10 }
-        ]
-      },
-      multiservice: {
-        badge: 'Petits travaux',
-        nom: 'Homme toutes mains',
-        resume: 'Montage, réparations courantes, fournitures et déplacement.',
-        postes: [
-          { label: "Main-d'œuvre petits travaux", qte: 4, unite: 'h', pu: 40, tva: 10 },
-          { label: 'Petites fournitures & visserie', qte: 1, unite: 'ens', pu: 35, tva: 20 },
-          { label: 'Déplacement', qte: 15, unite: 'km', pu: 1, tva: 10 }
-        ]
-      }
+  <script>
+    const COORD_DEFAUT = {
+      siret: "000 000 000 00000 — RM / RCS Nanterre",
+      tvaNum: "FR00 000000000",
+      adresse: "10 avenue de Paris, 92100 Boulogne-Billancourt",
+      tel: "01 00 00 00 00 — contact@votre-entreprise.fr",
+      mediateur: "Médiateur de la consommation désigné (art. L616-1 C. conso.)"
     };
 
-    const grille = document.getElementById('dx-metiers-grille');
-    const tbody = document.getElementById('dx-calc-lignes');
-    const totalEl = document.getElementById('dx-calc-total');
-    const msgEl = document.getElementById('dx-calc-msg');
+    const LOGOS = {
+      demenagement: `<svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="10" rx="1"/><path d="M15 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>`,
+      paysagiste: `<svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 13C7 13 4 9 4 4c5 0 8 3 8 9z"/><path d="M12 10c4 0 8-3 8-7-4 0-8 2-8 7z"/></svg>`,
+      debarras: `<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>`,
+      macon: `<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5"/><rect x="3" y="10" width="8" height="5"/><rect x="13" y="10" width="8" height="5"/><rect x="3" y="16" width="18" height="4"/></svg>`,
+      electricien: `<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg>`,
+      elagueur: `<svg viewBox="0 0 24 24"><path d="M12 22v-6"/><path d="M12 3l6 7h-3l4 6H5l4-6H6l6-7z"/></svg>`,
+      "macon-paysager": `<svg viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18v-5h6v5M13 18v-8h6v8"/><path d="M3 8l9-4 9 4"/></svg>`,
+      "nettoyage-exterieur": `<svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>`,
+      multiservices: `<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-3-3 2.6-2.6z"/></svg>`
+    };
 
-    let actif = 'paysagiste';
-    let etat = structuredClone(MODELES_METIERS);
+    const TRADES = [
+      { id: "demenagement", category: "debarras", badge: "Transport & Mobilier", name: "Entreprise de déménagement", company: "Transit Seine Déménagement SAS", insurance: "RC Pro & Marchandises transportées (France métropolitaine)", defaultVat: 20, hourlyHt: 48, duration: "1 journée", repairClause: false, decennale: false,
+        lines: [
+          ["Formule Standard : emballage fragiles, démontage/remontage et manutention", "m³", 25, 48],
+          ["Fourniture cartons standard, penderies, adhésif et bulles", "lot", 1, 140],
+          ["Mobilisation camion capitonné 40 m³ avec sangles et couvertures", "jour", 1, 180],
+          ["Monte-meubles extérieur avec opérateur (accès façade)", "demi-j", 1, 210],
+          ["Frais de prise en charge et trajet aller", "forfait", 1, 114]
+        ] },
+      { id: "paysagiste", category: "exterieur", badge: "Extérieur & Jardins", name: "Paysagiste", company: "Atelier Vert Paysage SARL", insurance: "RC Pro Espaces Verts (Île-de-France)", defaultVat: 20, hourlyHt: 52, duration: "2 jours", repairClause: false, decennale: false,
+        lines: [
+          ["Débroussaillage, tonte et dresse-bordures", "m²", 150, 1.4],
+          ["Taille de haie deux faces et dessus (hauteur ≤ 2 m)", "ml", 25, 12],
+          ["Préparation sol et pose gazon en rouleau", "m²", 40, 22],
+          ["Location mini-pelle 1,5 t avec chauffeur (nivellement)", "jour", 1, 240],
+          ["Chargement, évacuation déchets verts en déchetterie pro et déplacement", "m³", 3, 45]
+        ] },
+      { id: "debarras", category: "debarras", badge: "Tri & Évacuation", name: "Entreprise de débarras", company: "ClearBox Débarras SAS", insurance: "RC Pro Débarras & Transport déchets (Île-de-France)", defaultVat: 20, hourlyHt: 48, duration: "1 journée", repairClause: false, decennale: false,
+        lines: [
+          ["Tri sélectif (réemploi, bois, métaux, DEEE, tout-venant)", "m³", 14, 22],
+          ["Manutention et descente d'encombrants (étage / cave)", "m³", 14, 38],
+          ["Mobilisation camion-benne 20 m³", "jour", 1, 220],
+          ["Frais de traitement et dépôt en centre de tri agréé", "m³", 14, 24],
+          ["Balayage de fin de chantier et déplacement", "forfait", 1, 60]
+        ] },
+      { id: "macon", category: "batiment", badge: "Gros œuvre & Rénovation", name: "Maçon", company: "Bâti Pierre Maçonnerie SARL", insurance: "RC Pro & Décennale Maçonnerie — Assureur ABC (France métropolitaine)", defaultVat: 10, hourlyHt: 62, duration: "5 jours", repairClause: true, decennale: true,
+        lines: [
+          ["Terrassement fouilles et évacuation terres en décharge agréée", "m³", 4, 68],
+          ["Location mini-pelle 2,5 t et benne à gravats 8 m³", "jour", 1, 320],
+          ["Coulage dalle béton armé C25/30 ép. 15 cm sur film polyane et treillis ST25C", "m²", 20, 105],
+          ["Montage mur en parpaings creux 20×20×50 au mortier", "m²", 18, 78],
+          ["Déplacement, protection chantier et nettoyage final", "forfait", 1, 95]
+        ] },
+      { id: "electricien", category: "batiment", badge: "Courant fort & faible", name: "Électricien", company: "Volt Sûr Électricité SAS", insurance: "RC Pro & Décennale Électricité — Assureur XYZ (Île-de-France)", defaultVat: 10, hourlyHt: 65, duration: "2 jours", repairClause: true, decennale: true,
+        lines: [
+          ["Dépose ancien tableau et pose tableau 2 rangées pré-équipé NF C 15-100", "forfait", 1, 980],
+          ["Création circuits prises 16 A et éclairage sous gaine ICTA (fil 2,5 / 1,5 mm²)", "unité", 6, 115],
+          ["Rainureuse béton avec aspirateur chantier", "jour", 1, 75],
+          ["Contrôle continuité terre, isolement et différentiels 30 mA", "forfait", 1, 120],
+          ["Déplacement et évacuation DEEE / anciens appareillages", "forfait", 1, 55]
+        ] },
+      { id: "elagueur", category: "exterieur", badge: "Arbres & Hauteur", name: "Élagueur grimpeur", company: "Canopée Élagage EI", insurance: "RC Pro Élagage & Hauteur (Île-de-France)", defaultVat: 20, hourlyHt: 60, duration: "1 journée", repairClause: false, decennale: false,
+        lines: [
+          ["Taille douce raisonnée et suppression bois mort (sujet 8 à 12 m)", "arbre", 2, 260],
+          ["Camion-nacelle 20 m avec opérateur", "jour", 1, 360],
+          ["Rognage de souche diamètre 35 cm", "souche", 1, 150],
+          ["Broyage des rémanents et évacuation déchets verts", "m³", 4, 38],
+          ["Balisage sécurité et déplacement", "forfait", 1, 55]
+        ] },
+      { id: "macon-paysager", category: "batiment", badge: "Maçonnerie extérieure", name: "Maçon paysager", company: "Pierre & Cour Aménagement SARL", insurance: "RC Pro & Décennale Aménagements extérieurs (Île-de-France)", defaultVat: 20, hourlyHt: 58, duration: "4 jours", repairClause: true, decennale: true,
+        lines: [
+          ["Décaissement allée, géotextile et fond de forme grave 0/31,5 compactée", "m²", 25, 42],
+          ["Location mini-pelle 1,5 t et plaque vibrante", "jour", 1, 240],
+          ["Pose pavés béton carrossables sur lit de sable et jointoiement", "m²", 25, 68],
+          ["Pose bordures P1 scellées au mortier", "ml", 18, 28],
+          ["Évacuation déblais en déchetterie pro et déplacement", "forfait", 1, 110]
+        ] },
+      { id: "nettoyage-exterieur", category: "debarras", badge: "Façades & Toitures", name: "Nettoyage & démoussage", company: "Net'Extérieur Pro SAS", insurance: "RC Pro Nettoyage & Toiture (Île-de-France)", defaultVat: 20, hourlyHt: 50, duration: "1 journée", repairClause: true, decennale: false,
+        lines: [
+          ["Démoussage mécanique et rinçage basse pression toiture", "m²", 80, 12],
+          ["Pulvérisation traitement fongicide et hydrofuge incolore", "m²", 80, 12],
+          ["Échafaudage roulant sécurisé et protection gouttières", "jour", 1, 110],
+          ["Curage gouttières et évacuation résidus végétaux", "ml", 24, 9],
+          ["Déplacement et contrôle d'écoulement", "forfait", 1, 40]
+        ] },
+      { id: "multiservices", category: "batiment", badge: "Remise en état", name: "Multi-services / Dépannage", company: "Bâti Services Express EI", insurance: "RC Pro Multi-services (Île-de-France)", defaultVat: 10, hourlyHt: 55, duration: "1 journée", repairClause: true, decennale: false,
+        lines: [
+          ["Main-d'œuvre petites réparations et réglages menuiserie", "heure", 3, 55],
+          ["Rebouchage enduit, ponçage et peinture acrylique 2 couches", "m²", 25, 32],
+          ["Remplacement cylindre de serrure européen 3 clés", "unité", 1, 110],
+          ["Ponceuse girafe avec aspirateur classe M", "jour", 1, 55],
+          ["Déplacement et évacuation déchets de chantier", "forfait", 1, 45]
+        ] }
+    ];
 
-    function renderGrille() {
-      grille.innerHTML = Object.entries(etat).map(([cle, m]) => `
-        <button type="button" class="dx-metier-carte ${cle === actif ? 'active' : ''}" data-metier="${cle}">
-          <span class="dx-metier-badge">${m.badge}</span>
-          <strong>${m.nom}</strong>
-          <span>${m.resume}</span>
-        </button>
-      `).join('');
-    }
-
-    function renderLignes() {
-      const postes = etat[actif].postes;
-      tbody.innerHTML = postes.map((p, i) => `
-        <tr>
-          <td>${p.label}</td>
-          <td><input type="number" step="0.5" min="0" value="${p.qte}" data-i="${i}" data-champ="qte"></td>
-          <td>${p.unite}</td>
-          <td><input type="number" step="0.5" value="${p.pu}" data-i="${i}" data-champ="pu"></td>
-          <td>
-            <select data-i="${i}" data-champ="tva">
-              ${[0, 5.5, 10, 20].map((t) => `<option value="${t}" ${Number(p.tva) === t ? 'selected' : ''}>${t} %</option>`).join('')}
-            </select>
-          </td>
-          <td><strong>${euro(p.qte * p.pu)}</strong></td>
-        </tr>
-      `).join('');
-      majTotal();
-    }
-
-    function majTotal() {
-      const total = etat[actif].postes.reduce((s, p) => s + (Number(p.qte) || 0) * (Number(p.pu) || 0), 0);
-      totalEl.textContent = `Total HT estimé : ${euro(total)}`;
-    }
-
-    grille.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-metier]');
-      if (!btn) return;
-      actif = btn.dataset.metier;
-      msgEl.textContent = '';
-      renderGrille();
-      renderLignes();
-    });
-
-    tbody.addEventListener('input', (e) => {
-      const i = Number(e.target.dataset.i);
-      const champ = e.target.dataset.champ;
-      if (Number.isNaN(i) || !champ) return;
-      etat[actif].postes[i][champ] = Number(e.target.value) || 0;
-      const p = etat[actif].postes[i];
-      e.target.closest('tr').lastElementChild.innerHTML = `<strong>${euro(p.qte * p.pu)}</strong>`;
-      majTotal();
-    });
-
-    function lignesActives() {
-      return etat[actif].postes.filter((p) => Number(p.qte) > 0 && Number(p.pu) !== 0);
-    }
-
-    document.getElementById('dx-inserer-devis').addEventListener('click', async () => {
-      const lignes = lignesActives();
-      if (typeof window.ajouterLigneDevis === 'function') {
-        lignes.forEach((p) => window.ajouterLigneDevis(p.label, p.qte, p.unite, p.pu, p.tva));
-        msgEl.textContent = `${lignes.length} lignes ajoutées au devis.`;
-        return;
-      }
-      const texte = lignes
-        .map((p) => `${p.label} | ${p.qte} ${p.unite} | ${p.pu} € HT | TVA ${p.tva}%`)
-        .join('\n');
-      try {
-        await navigator.clipboard.writeText(texte);
-        msgEl.textContent = 'Lignes copiées : il ne reste qu’à brancher window.ajouterLigneDevis sur votre fonction existante.';
-      } catch {
-        msgEl.textContent = 'Branchez window.ajouterLigneDevis sur la fonction liée au bouton « + Ajouter une ligne ».';
-      }
-    });
-
-    document.getElementById('dx-copier-lignes').addEventListener('click', async () => {
-      const texte = lignesActives()
-        .map((p) => `- ${p.label} : ${p.qte} ${p.unite} x ${euro(p.pu)} HT (TVA ${p.tva} %)`)
-        .join('\n');
-      await navigator.clipboard.writeText(texte);
-      msgEl.textContent = 'Détail copié dans le presse-papiers.';
-    });
-
-    renderGrille();
-    renderLignes();
-  })();
-</script>
-
-      <section>
-        <h2>3. Tarifs favoris (ajout en 1 tap)</h2>
-        <div class="grid">
-          <div>
-            <label for="favDesc">Prestation</label>
-            <input id="favDesc" placeholder="Ex. Déplacement chantier" />
-          </div>
-          <div>
-            <label for="favPrice">Prix unitaire HT (€)</label>
-            <input id="favPrice" type="number" step="0.01" min="0" placeholder="45" />
-          </div>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn-soft" id="saveFavBtn">Enregistrer en favori</button>
-        </div>
-        <div class="chips" id="favList"></div>
-      </section>
-
-      <section>
-        <h2>4. Lignes du devis et acompte</h2>
-        <div id="lines"></div>
-        <div class="actions">
-          <button type="button" class="btn-soft" id="addLineBtn">+ Ajouter une ligne</button>
-        </div>
-        <div class="grid" style="margin-top:8px;">
-          <div>
-            <label for="depositPct">Acompte à la commande (%)</label>
-            <input id="depositPct" type="number" min="0" max="100" value="30" />
-          </div>
-        </div>
-        <div class="totals" id="totals"></div>
-
-        <div style="margin:14px 0;">
-          <label for="sigCanvas" style="display:block;font-weight:700;margin-bottom:6px;">
-            Signature du client (« Bon pour accord », au doigt ou à la souris)
-          </label>
-          <canvas id="sigCanvas" width="460" height="150" style="width:100%;max-width:460px;height:150px;background:#ffffff;border:1.5px dashed #64748b;border-radius:10px;touch-action:none;display:block;cursor:crosshair;"></canvas>
-          <div class="actions" style="margin-top:8px;">
-            <button type="button" class="btn-soft" id="clearSigBtn">Effacer la signature</button>
-          </div>
-        </div>
-
-        <div class="actions">
-          <button type="button" class="btn-primary" id="pdfBtn">Générer le PDF / Imprimer</button>
-        </div>
-
-        <div id="paywall">
-          <strong>Essai gratuit terminé (3 devis générés)</strong>
-          <p class="note" style="margin:6px 0 10px;">
-            Passez à Devis Express Pro pour créer des devis illimités : <strong>essai gratuit de 2 jours</strong>, puis <strong>25 € / mois</strong> sans engagement.
-          </p>
-          <div class="actions">
-            <a id="payLink" class="btn-link btn-primary" target="_blank" rel="noopener">Essayer 2 jours puis 25 € / mois</a>
-          </div>
-          <label for="unlockCode" style="margin-top:12px;">Déjà abonné ? Saisissez votre code d'activation</label>
-          <div class="actions">
-            <input id="unlockCode" placeholder="Code reçu après paiement" style="flex:1; min-width:160px;" />
-            <button type="button" class="btn-soft" id="unlockBtn">Activer</button>
-          </div>
-          <p class="note" id="unlockMsg"></p>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <h4>Devis Express</h4>
-          <p style="margin:0;">La solution simple pour créer vos devis d'artisan sur mobile et ordinateur.</p>
-        </div>
-        <div>
-          <h4>Produit</h4>
-          <a href="#fonctionnalites">Fonctionnalités</a>
-          <a href="#tarifs">Tarifs</a>
-          <a href="#creer-devis">Créer un devis</a>
-        </div>
-        <div>
-          <h4>Entreprise</h4>
-          <a href="#apropos">À propos</a>
-        </div>
-        <div>
-          <h4>Informations</h4>
-          <a href="#tarifs">Sans engagement</a>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <article id="printView"></article>
-
-  
-  <script>
-    const PAYMENT_URL = "https://" + "buy." + "stripe.com/" + "aFa7sL2xu8cKd9n9sP93y00";
-    const UNLOCK_CODE = "PRO25-ARTISAN";
-    const FREE_LIMIT = 3;
-
-    const proFields = ["proName", "proSiret", "proAddress", "proPhone", "vatMode"];
+    let lines = [];
+    const eur = (v) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(v);
     const el = (id) => document.getElementById(id);
-    const fmt = (n) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
-    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "'"
-    }[c]));
+    const currentTrade = () => TRADES.find((t) => t.id === el("tradeSelect").value) || TRADES[0];
 
-    ["payLink", "heroPayLink", "pricingPayLink"].forEach((id) => {
-      if (el(id)) el(id).href = PAYMENT_URL;
-    });
-
-    const isPro = () => localStorage.getItem("devis_express_unlocked") === "1";
-    const getUsed = () => Number(localStorage.getItem("devis_express_count") || "0");
-
-    function updateTrialUI() {
-      if (isPro()) {
-        el("trialBanner").textContent = "Abonnement Pro actif (25 € / mois) — Devis illimités.";
-        el("paywall").style.display = "none";
-        return;
-      }
-      const left = Math.max(0, FREE_LIMIT - getUsed());
-      const word = left > 1 ? "restants" : "restant";
-      el("trialBanner").textContent = `Essai gratuit : ${left} devis ${word} sur ${FREE_LIMIT} (ensuite 25 € / mois).`;
-      el("paywall").style.display = left === 0 ? "block" : "none";
-    }
-
-    const savedPro = JSON.parse(localStorage.getItem("devis_express_pro") || "{}");
-    proFields.forEach((id) => {
-      if (savedPro[id]) el(id).value = savedPro[id];
-      el(id).addEventListener("input", () => {
-        const data = {};
-        proFields.forEach((f) => (data[f] = el(f).value));
-        localStorage.setItem("devis_express_pro", JSON.stringify(data));
-        renderTotals();
-      });
-    });
-
-    let logoData = localStorage.getItem("devis_express_logo") || "";
-    function showLogo() {
-      if (logoData) {
-        el("logoPreview").src = logoData;
-        el("logoPreview").style.display = "block";
-      }
-    }
-    showLogo();
-    el("logoInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        logoData = String(reader.result || "");
-        try { localStorage.setItem("devis_express_logo", logoData); } catch (_) {}
-        showLogo();
-      };
-      reader.readAsDataURL(file);
-    });
-
-    const today = new Date();
-    el("quoteNum").value = `DEV-${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}01`;
-
-    let lines = [
-      { desc: "Main-d'œuvre", qty: 2, unitPrice: 55, vat: 10 },
-      { desc: "Fournitures", qty: 1, unitPrice: 120, vat: 20 }
-    ];window.ajouterLigneDevis = (label, qte, unite, pu, tva) => {
-  lines.push({
-    desc: String(label),
-    qty: Number(qte) || 0,
-    unit: String(unite),
-        unitPrice: Number(pu) || 0,
-    
-    vat: Number(tva) || 0
-  });
-  renderLines();
-  renderTotals();
-};
-
-
-    let favs = JSON.parse(localStorage.getItem("devis_express_favs") || "[]");
-    function renderFavs() {
-      const box = el("favList");
-      box.innerHTML = "";
-      favs.forEach((f) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn-soft";
-        btn.textContent = `+ ${f.desc} (${fmt(f.unitPrice)})`;
-        btn.addEventListener("click", () => {
-          lines.push({ desc: f.desc, qty: 1, unitPrice: f.unitPrice, vat: 10 });
-          renderLines();
-          renderTotals();
-        });
-        box.appendChild(btn);
+    function renderCards() {
+      el("cardsGrid").innerHTML = TRADES.map((t) => `
+        <article class="card" data-category="${t.category}">
+          <div>
+            <div class="card-head">
+              <div class="trade-logo" aria-hidden="true">${LOGOS[t.id]}</div>
+              <div>
+                <span class="badge">${t.badge}</span>
+                <h2>${t.name}</h2>
+              </div>
+            </div>
+            <ul class="price-list">${t.lines.slice(0, 4).map((l) => `<li><span>${l[0]}</span><strong>${eur(l[3])} HT/${l[1]}</strong></li>`).join("")}</ul>
+          </div>
+          <button type="button" class="btn pick" data-id="${t.id}">Charger le devis ${t.name.toLowerCase()}</button>
+        </article>`).join("");
+      document.querySelectorAll(".pick").forEach((b) => b.onclick = () => {
+        el("tradeSelect").value = b.dataset.id;
+        syncTrade();
+        el("devis").scrollIntoView({ behavior: "smooth" });
       });
     }
-    el("saveFavBtn").addEventListener("click", () => {
-      const desc = el("favDesc").value.trim();
-      const unitPrice = Number(el("favPrice").value || 0);
-      if (!desc) return;
-      favs.push({ desc, unitPrice });
-      localStorage.setItem("devis_express_favs", JSON.stringify(favs));
-      el("favDesc").value = "";
-      el("favPrice").value = "";
-      renderFavs();
-    });
-    renderFavs();
+
+    function syncTrade() {
+      const t = currentTrade();
+      el("companyName").value = t.company;
+      el("companySiret").value = COORD_DEFAUT.siret;
+      el("companyVatNum").value = COORD_DEFAUT.tvaNum;
+      el("companyAddress").value = COORD_DEFAUT.adresse;
+      el("companyPhone").value = COORD_DEFAUT.tel;
+      el("companyInsurance").value = t.insurance;
+      el("companyMediator").value = COORD_DEFAUT.mediateur;
+      el("durationText").value = t.duration;
+      el("hourlyRateHt").value = t.hourlyHt;
+      el("vatRate").value = String(t.defaultVat);
+      el("movingFields").classList.toggle("hidden", t.id !== "demenagement");
+      lines = t.lines.map(([label, unit, qty, pu]) => ({ label, unit, qty, pu }));
+      renderLines();
+    }
 
     function renderLines() {
-      const box = el("lines");
-      box.innerHTML = "";
-      lines.forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.className = "line";
-        row.innerHTML = `
-          <input placeholder="Désignation" value="${esc(item.desc)}" data-k="desc" data-i="${idx}" />
-          <input type="number" step="0.5" min="0" placeholder="Qté" value="${item.qty}" data-k="qty" data-i="${idx}" />
-          <input type="number" step="0.01" min="0" placeholder="PU HT" value="${item.unitPrice}" data-k="unitPrice" data-i="${idx}" />
-          <select data-k="vat" data-i="${idx}">
-            <option value="20" ${item.vat == 20 ? "selected" : ""}>TVA 20 %</option>
-            <option value="10" ${item.vat == 10 ? "selected" : ""}>TVA 10 %</option>
-            <option value="5.5" ${item.vat == 5.5 ? "selected" : ""}>TVA 5,5 %</option>
-            <option value="0" ${item.vat == 0 ? "selected" : ""}>TVA 0 %</option>
-          </select>
-          <button type="button" class="btn-del" data-del="${idx}" title="Supprimer">×</button>
-        `;
-        box.appendChild(row);
+      el("linesBody").innerHTML = lines.map((l, i) => `
+        <tr>
+          <td><input value="${l.label.replace(/"/g, "&quot;")}" data-i="${i}" data-k="label"></td>
+          <td><input value="${l.unit}" data-i="${i}" data-k="unit"></td>
+          <td class="num"><input type="number" min="0" step="0.5" value="${l.qty}" data-i="${i}" data-k="qty" style="text-align:right;"></td>
+          <td class="num"><input type="number" min="0" step="0.1" value="${l.pu}" data-i="${i}" data-k="pu" style="text-align:right;"></td>
+          <td class="num" id="rowTot${i}">${eur(l.qty * l.pu)}</td>
+          <td><button type="button" class="btn btn-sm" data-del="${i}">×</button></td>
+        </tr>`).join("");
+      el("linesBody").querySelectorAll("input").forEach((inp) => inp.oninput = () => {
+        const i = Number(inp.dataset.i), k = inp.dataset.k;
+        lines[i][k] = (k === "qty" || k === "pu") ? Math.max(0, Number(inp.value) || 0) : inp.value;
+        el(`rowTot${i}`).textContent = eur(lines[i].qty * lines[i].pu);
+        calc();
       });
-      box.querySelectorAll("input, select").forEach((inp) => {
-        inp.addEventListener("input", (e) => {
-          const i = Number(e.target.dataset.i);
-          const k = e.target.dataset.k;
-          lines[i][k] = k === "desc" ? e.target.value : Number(e.target.value || 0);
-          renderTotals();
-        });
+      el("linesBody").querySelectorAll("[data-del]").forEach((b) => b.onclick = () => {
+        if (lines.length > 1) { lines.splice(Number(b.dataset.del), 1); renderLines(); }
       });
-      box.querySelectorAll("[data-del]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          lines.splice(Number(e.target.dataset.del), 1);
-          renderLines();
-          renderTotals();
-        });
-      });
+      calc();
     }
 
-    function computeTotals() {
-      const franchise = el("vatMode").value === "franchise";
-      let totalHT = 0;
-      let totalVAT = 0;
-      lines.forEach((l) => {
-        const ht = l.qty * l.unitPrice;
-        totalHT += ht;
-        if (!franchise) totalVAT += ht * (l.vat / 100);
-      });
-      const totalTTC = totalHT + totalVAT;
-      const pct = Math.min(100, Math.max(0, Number(el("depositPct").value || 0)));
-      const deposit = totalTTC * (pct / 100);
-      return { franchise, totalHT, totalVAT, totalTTC, pct, deposit };
+    function totals() {
+      const totHt = lines.reduce((acc, l) => acc + l.qty * l.pu, 0);
+      const vatPct = Number(el("vatRate").value);
+      const vat = totHt * (vatPct / 100);
+      const ttc = totHt + vat;
+      const hourlyHt = Math.max(0, Number(el("hourlyRateHt").value) || 0);
+      const hourlyTtc = hourlyHt * (1 + vatPct / 100);
+      const depPct = Math.min(50, Math.max(0, Number(el("depositRate").value) || 0));
+      return { totHt, vatPct, vat, ttc, hourlyHt, hourlyTtc, depPct, dep: ttc * (depPct / 100), bal: ttc * (1 - depPct / 100) };
     }
 
-    function renderTotals() {
-      const t = computeTotals();
-      const depLine = t.pct > 0 ? `<br>Acompte demandé (${t.pct} %) : ${fmt(t.deposit)}` : "";
-      el("totals").innerHTML = t.franchise
-        ? `Total net à payer : <strong>${fmt(t.totalHT)}</strong>${depLine}<br><span class="note">TVA non applicable, art. 293 B du CGI</span>`
-        : `Total HT : ${fmt(t.totalHT)}<br>TVA : ${fmt(t.totalVAT)}<br><strong>Total TTC : ${fmt(t.totalTTC)}</strong>${depLine}`;
+    function calc() {
+      const c = totals();
+      el("estimateBreakdown").textContent = `${lines.length} postes • Main-d'œuvre : ${eur(c.hourlyTtc)} TTC/h • Total HT : ${eur(c.totHt)} • TVA (${c.vatPct === 0 ? "art. 293 B CGI" : c.vatPct + " %"}) : ${eur(c.vat)}`;
+      el("estimateTotal").textContent = `${eur(c.ttc)} TTC`;
     }
 
-    el("depositPct").addEventListener("input", renderTotals);
-    el("addLineBtn").addEventListener("click", () => {
-      lines.push({ desc: "", qty: 1, unitPrice: 0, vat: 10 });
-      renderLines();
-      renderTotals();
+    el("addLineBtn").onclick = () => { lines.push({ label: "Prestation ou fourniture complémentaire", unit: "forfait", qty: 1, pu: 50 }); renderLines(); };
+    el("tradeSelect").innerHTML = TRADES.map((t) => `<option value="${t.id}">${t.name}</option>`).join("");
+    el("tradeSelect").onchange = syncTrade;
+    ["vatRate", "depositRate", "hourlyRateHt"].forEach((id) => el(id).oninput = calc);
+    document.querySelectorAll(".filter-btn").forEach((b) => b.onclick = () => {
+      document.querySelectorAll(".filter-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      document.querySelectorAll(".card").forEach((c) => c.classList.toggle("hidden", b.dataset.filter !== "all" && c.dataset.category !== b.dataset.filter));
     });
 
-    el("unlockBtn").addEventListener("click", () => {
-      if (el("unlockCode").value.trim().toUpperCase() === UNLOCK_CODE) {
-        localStorage.setItem("devis_express_unlocked", "1");
-        el("unlockMsg").textContent = "Accès Pro activé.";
-        updateTrialUI();
-      } else {
-        el("unlockMsg").textContent = "Code invalide.";
-      }
-    });
+    el("devisForm").onsubmit = (e) => {
+      e.preventDefault();
+      const t = currentTrade();
+      const c = totals();
+      const now = new Date();
+      const todayStr = now.toLocaleDateString("fr-FR");
+      const ref = `DEV-${now.getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const exp = new Date(now.getTime() + 30 * 86400000).toLocaleDateString("fr-FR");
+      const vatText = c.vatPct === 0 ? "TVA non applicable, art. 293 B du CGI" : `TVA ${c.vatPct} %`;
+      const isPro = el("clientType").value === "pro";
+      const isOffPrem = !isPro && el("signingPlace").value === "hors";
 
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    el("dictateBtn").addEventListener("click", () => {
-      if (!SpeechRec) {
-        el("voiceStatus").textContent = "Dictée directe indisponible sur ce navigateur : utilise le micro du clavier.";
-        return;
-      }
-      const rec = new SpeechRec();
-      rec.lang = "fr-FR";
-      el("voiceStatus").textContent = "Écoute en cours… parle normalement.";
-      rec.onresult = (e) => {
-        const txt = e.results[0][0].transcript;
-        el("voiceNotes").value = (el("voiceNotes").value ? el("voiceNotes").value + " " : "") + txt;
-        el("voiceStatus").textContent = "Texte ajouté.";
-      };
-      rec.onerror = () => {
-        el("voiceStatus").textContent = "Micro refusé ou indisponible : utilise le micro du clavier.";
-      };
-      rec.start();
-    });
+      const reducedVatNote = (c.vatPct === 5.5 || c.vatPct === 10)
+        ? `<div class="legal-box"><strong>Mention TVA taux réduit (${c.vatPct} %) :</strong> le client certifie que les travaux portent sur des locaux à usage d'habitation achevés depuis plus de deux ans et respectent les conditions légales applicables.</div>` : "";
+      const repairNote = t.repairClause
+        ? `<div class="legal-box"><strong>Conservation des pièces remplacées (arrêté du 24 janvier 2017) :</strong> Souhaitez-vous conserver les pièces, éléments ou appareils remplacés ? ☐ OUI &nbsp; ☐ NON</div>` : "";
+      const movingNote = t.id === "demenagement"
+        ? `<div class="legal-box"><strong>Clauses déménagement & lettre de voiture (arrêté du 27 avril 2010) :</strong><br>Chargement : ${el("moveFrom").value || "À préciser"} (${el("moveLoadDate").value || "date à convenir"}) • Livraison : ${el("moveTo").value || "À préciser"} (${el("moveDeliverDate").value || "date à convenir"})<br>Distance aller : ${el("moveDistance").value} km • ${el("moveTripType").value} • Valeur globale déclarée : ${eur(Number(el("moveDeclaredValue").value) || 0)} • Plafond par objet : ${eur(Number(el("moveMaxItem").value) || 0)}.<br>Prix ferme et définitif hors modification écrite acceptée. À la livraison, la lettre de voiture (bulletin de livraison) permet de noter vos réserves ; vous disposez de <strong>10 jours calendaires</strong> après réception pour adresser une protestation motivée par lettre recommandée, même sans réserve à la livraison. Responsabilité et médiation/arbitrage selon les conditions générales jointes.</div>` : "";
+      const paymentTerms = isPro
+        ? `<div class="legal-box"><strong>Conditions B2B (art. L441-10 C. com.) :</strong> règlement par ${el("paymentMode").value}. Tout retard entraîne des pénalités égales à 3 fois le taux d'intérêt légal ainsi qu'une indemnité forfaitaire de recouvrement de <strong>40 €</strong>.</div>`
+        : `<div class="legal-box"><strong>Règlement & garanties :</strong> ${el("paymentMode").value}. Taux horaire de main-d'œuvre au temps passé : <strong>${eur(c.hourlyTtc)} TTC/h</strong> (${eur(c.hourlyHt)} HT/h), décompté par tranche de 30 min entamée.${t.decennale ? " Attestation d'assurance décennale jointe au présent devis." : ""}</div>`;
+      const retractCoupon = isOffPrem
+        ? `<div class="coupon-box"><strong>✂ Formulaire détachable de rétractation (contrat conclu hors établissement — délai de 14 jours)</strong><br>À renvoyer uniquement si vous souhaitez vous rétracter, à : ${el("companyName").value}, ${el("companyAddress").value} (${el("companyPhone").value}).<br>Je notifie par la présente ma rétractation du devis n° ${ref} du ${todayStr} — Nom : ${el("clientName").value} — Adresse : ${el("clientAddress").value} — Date et signature :</div>` : "";
 
-    el("pdfBtn").addEventListener("click", () => {
-      if (!isPro() && getUsed() >= FREE_LIMIT) {
-        el("paywall").style.display = "block";
-        return;
-      }
-      if (!isPro()) {
-        localStorage.setItem("devis_express_count", String(getUsed() + 1));
-        updateTrialUI();
-      }
-      const t = computeTotals();
-      const dateStr = new Date().toLocaleDateString("fr-FR");
-      const rows = lines.map((l) => {
-        const ht = l.qty * l.unitPrice;
-        return `<tr>
-          <td>${esc(l.desc)}</td>
-          <td class="num">${l.qty}</td>
-          <td class="num">${fmt(l.unitPrice)}</td>
-          <td class="num">${t.franchise ? "—" : l.vat + " %"}</td>
-          <td class="num">${fmt(ht)}</td>
-        </tr>`;
-      }).join("");
-
-      el("printView").innerHTML = `
-        ${logoData ? `<img src="${logoData}" class="print-logo" alt="Logo" />` : ""}
-        <h1>DEVIS ${esc(el("quoteNum").value)}</h1>
-        <p><strong>Date :</strong> ${dateStr} — <strong>Validité :</strong> ${esc(el("validDays").value)} jours</p>
-        <p><strong>Émetteur :</strong> ${esc(el("proName").value)} — SIRET : ${esc(el("proSiret").value)}<br>
-        ${esc(el("proAddress").value)} — ${esc(el("proPhone").value)}</p>
-        <p><strong>Client :</strong> ${esc(el("clientName").value)}<br>${esc(el("clientAddress").value)}</p>
-        ${el("voiceNotes").value ? `<p><strong>Objet :</strong> ${esc(el("voiceNotes").value)}</p>` : ""}
-        <table>
-          <thead><tr><th>Désignation</th><th class="num">Qté</th><th class="num">PU HT</th><th class="num">TVA</th><th class="num">Total HT</th></tr></thead>
-          <tbody>${rows}</tbody>
+      el("quoteResult").innerHTML = `
+        <div class="card-head">
+          <div class="trade-logo" aria-hidden="true">${LOGOS[t.id]}</div>
+          <div>
+            <h3>Devis n° ${ref} — Émis le ${todayStr}</h3>
+            <div style="font-size:0.82rem;color:var(--muted);">Devis gratuit • Valable jusqu'au ${exp} • Début prévisionnel : ${el("startDate").value || "à convenir"} (durée : ${el("durationText").value})</div>
+          </div>
+        </div>
+        <p style="font-size:0.84rem;color:#2b3b52;margin:8px 0 11px;">
+          <strong>Émetteur :</strong> ${el("companyName").value} — SIRET : ${el("companySiret").value} — TVA : ${el("companyVatNum").value}<br>
+          ${el("companyAddress").value} • ${el("companyPhone").value}<br>
+          <strong>Assurance :</strong> ${el("companyInsurance").value} • <strong>Médiateur :</strong> ${el("companyMediator").value}<br>
+          <strong>Client :</strong> ${el("clientName").value} (${el("clientEmail").value}) — ${el("clientAddress").value} • <strong>Chantier :</strong> ${el("siteAddress").value || el("clientAddress").value}
+        </p>
+        <table class="quote-table" style="margin-bottom:11px;">
+          <thead><tr><th>Désignation</th><th>Unité</th><th class="num">Qté</th><th class="num">PU HT</th><th class="num">Total HT</th></tr></thead>
+          <tbody>
+            ${lines.map((l) => `<tr><td>${l.label}</td><td>${l.unit}</td><td class="num">${l.qty}</td><td class="num">${eur(l.pu)}</td><td class="num">${eur(l.qty * l.pu)}</td></tr>`).join("")}
+            <tr><td colspan="4" class="num"><strong>Total HT</strong></td><td class="num"><strong>${eur(c.totHt)}</strong></td></tr>
+            <tr><td colspan="4" class="num">${vatText}</td><td class="num">${eur(c.vat)}</td></tr>
+            <tr><td colspan="4" class="num"><strong>Total net à payer TTC</strong></td><td class="num"><strong>${eur(c.ttc)}</strong></td></tr>
+            <tr><td colspan="4" class="num">Acompte ${c.depPct} % à la commande / Solde à réception</td><td class="num">${eur(c.dep)} / ${eur(c.bal)}</td></tr>
+          </tbody>
         </table>
-        <div class="totals">${el("totals").innerHTML}</div>
-        <p style="margin-top:32px;">Bon pour accord — Date et signature du client :</p>
-        ${window.getSignatureDataUrl && window.getSignatureDataUrl() ? `<img src="${window.getSignatureDataUrl()}" alt="Signature client" style="max-height:90px;display:block;margin-top:8px;" />` : ""}
-      `;
-      window.print();
-    });
+        ${movingNote}${reducedVatNote}${repairNote}${paymentTerms}
+        <p style="font-size:0.82rem;color:var(--muted);"><strong>Notes chantier / accès :</strong> ${el("notes").value || "Néant."}</p>
+        <div class="sig-grid">
+          <div class="sig-box"><strong>Cachet & signature de l'entreprise</strong></div>
+          <div class="sig-box"><strong>Signature du client</strong><br>Mention manuscrite « Lu et approuvé, bon pour accord » + date</div>
+        </div>
+        ${retractCoupon}
+        <button type="button" class="btn no-print" onclick="window.print()">Imprimer / Enregistrer en PDF</button>`;
+      el("quoteResult").classList.add("visible");
+    };
 
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
-
-    renderLines();
-    renderTotals();
-    updateTrialUI();
-
-    (() => {
-      const canvas = document.getElementById("sigCanvas");
-      const clearBtn = document.getElementById("clearSigBtn");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      ctx.lineWidth = 2.4;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.strokeStyle = "#0f172a";
-
-      let drawing = false;
-      let hasInk = false;
-
-      const pos = (e) => {
-        const rect = canvas.getBoundingClientRect();
-        return {
-          x: (e.clientX - rect.left) * (canvas.width / rect.width),
-          y: (e.clientY - rect.top) * (canvas.height / rect.height)
-        };
-      };
-
-      canvas.addEventListener("pointerdown", (e) => {
-        drawing = true;
-        hasInk = true;
-        canvas.setPointerCapture(e.pointerId);
-        const p = pos(e);
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-      });
-
-      canvas.addEventListener("pointermove", (e) => {
-        if (!drawing) return;
-        const p = pos(e);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-      });
-
-      const stop = () => { drawing = false; };
-      canvas.addEventListener("pointerup", stop);
-      canvas.addEventListener("pointercancel", stop);
-
-      clearBtn?.addEventListener("click", () => {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        hasInk = false;
-      });
-
-      window.getSignatureDataUrl = () => (hasInk ? canvas.toDataURL("image/png") : "");
-    })();
-  </script><style>
-  .dx-pro-bloc {
-    max-width: 1120px;
-    margin: 22px auto;
-    padding: 20px;
-    border-radius: 14px;
-    background: #f6f9fc;
-    border: 1px solid #cbd8e6;
-    color: #243444;
-    font-family: inherit;
-  }
-  .dx-pro-bloc h3 {
-    margin: 0 0 6px;
-    font-size: 1.15rem;
-    color: #2c3e50;
-  }
-  .dx-pro-aide {
-    margin: 0 0 14px;
-    font-size: 0.88rem;
-    color: #4b6075;
-  }
-  .dx-pro-grille {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 12px;
-  }
-  .dx-pro-champ {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 0.84rem;
-    font-weight: 600;
-  }
-  .dx-pro-champ input,
-  .dx-pro-champ select,
-  .dx-pro-champ textarea {
-    font: inherit;
-    font-weight: 400;
-    padding: 8px 10px;
-    border: 1px solid #c3d2e0;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #243444;
-  }
-  .dx-pro-large {
-    grid-column: 1 / -1;
-  }
-  .dx-pro-apercu {
-    margin-top: 16px;
-    padding: 14px;
-    border-radius: 10px;
-    background: #ffffff;
-    border: 1px dashed #98adc2;
-    font-size: 0.84rem;
-    line-height: 1.5;
-  }
-  .dx-pro-apercu strong {
-    color: #2c3e50;
-  }
-  @media print {
-    .dx-pro-bloc {
-      background: #ffffff !important;
-      border: 1px solid #cbd8e6 !important;
-      margin: 12px 0 !important;
-      padding: 12px !important;
-      page-break-inside: avoid;
-    }
-    .dx-pro-bloc h3,
-    .dx-pro-aide,
-    .dx-pro-grille {
-      display: none !important;
-    }
-    .dx-pro-apercu {
-      margin: 0;
-      padding: 0;
-      border: none;
-      font-size: 0.78rem;
-    }
-  }
-</style>
-
-<section class="dx-pro-bloc" id="dx-details-facturation">
-  <h3>Détails entreprise &amp; mentions de facturation</h3>
-  <p class="dx-pro-aide">Ces informations apparaissent automatiquement en bloc légal propre lors de l'export PDF ou de l'impression.</p>
-
-  <div class="dx-pro-grille">
-    <label class="dx-pro-champ">
-      Type de document
-      <select id="dxDocType">
-        <option value="Devis">Devis</option>
-        <option value="Facture">Facture</option>
-        <option value="Facture d'acompte">Facture d'acompte</option>
-      </select>
-    </label>
-    <label class="dx-pro-champ">
-      Numéro (chronologique)
-      <input id="dxDocNum" value="DEV-2026-001">
-    </label>
-    <label class="dx-pro-champ">
-      Date d'émission
-      <input id="dxDocDate" type="date">
-    </label>
-    <label class="dx-pro-champ">
-      Validité devis / Échéance paiement
-      <input id="dxDocEcheance" value="30 jours à compter de l'émission">
-    </label>
-    <label class="dx-pro-champ">
-      Date d'intervention / prestation
-      <input id="dxDocPrestaDate" type="date">
-    </label>
-    <label class="dx-pro-champ">
-      N° bon de commande (si client pro)
-      <input id="dxDocCmd" placeholder="Ex. BC-458">
-    </label>
-    <label class="dx-pro-champ">
-      SIREN / TVA intracom. client (si pro)
-      <input id="dxClientSiren" placeholder="9 chiffres / FR...">
-    </label>
-    <label class="dx-pro-champ">
-      Nature des opérations
-      <select id="dxNatureOp">
-        <option value="Prestations de services">Prestations de services</option>
-        <option value="Livraisons de biens">Livraisons de biens</option>
-        <option value="Livraisons de biens et prestations de services">Biens et prestations de services</option>
-      </select>
-    </label>
-    <label class="dx-pro-champ dx-pro-large">
-      Adresse du chantier / de livraison (si différente de l'adresse de facturation)
-      <input id="dxChantierAdresse" placeholder="Rue, code postal, ville">
-    </label>
-    <label class="dx-pro-champ">
-      Mode de règlement
-      <select id="dxPaiementMode">
-        <option value="Virement bancaire">Virement bancaire</option>
-        <option value="Chèque">Chèque</option>
-        <option value="Carte bancaire">Carte bancaire</option>
-        <option value="Espèces (dans le plafond légal)">Espèces (dans le plafond légal)</option>
-      </select>
-    </label>
-    <label class="dx-pro-champ">
-      IBAN / BIC (pour virement)
-      <input id="dxIban" placeholder="FR76 ....">
-    </label>
-    <label class="dx-pro-champ">
-      Escompte paiement anticipé
-      <input id="dxEscompte" value="Néant">
-    </label>
-    <label class="dx-pro-champ">
-      Pénalités de retard
-      <input id="dxPenalites" value="3 fois le taux d'intérêt légal">
-    </label>
-    <label class="dx-pro-champ dx-pro-large">
-      Assurance professionnelle / Décennale (assureur, n° contrat, zone couverte)
-      <input id="dxAssurance" placeholder="Ex. RC Pro / Décennale — Assureur, contrat n°..., France métropolitaine">
-    </label>
-  </div>
-
-  <div class="dx-pro-apercu" id="dxProApercu"></div>
-</section>
-
-<script>
-  (() => {
-    const ids = [
-      'dxDocType', 'dxDocNum', 'dxDocDate', 'dxDocEcheance', 'dxDocPrestaDate',
-      'dxDocCmd', 'dxClientSiren', 'dxNatureOp', 'dxChantierAdresse',
-      'dxPaiementMode', 'dxIban', 'dxEscompte', 'dxPenalites', 'dxAssurance'
-    ];
-    const el = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
-    const apercu = document.getElementById('dxProApercu');
-    const aujourdhui = new Date().toISOString().slice(0, 10);
-    el.dxDocDate.value = aujourdhui;
-
-    const echapper = (s) => String(s || '').replace(/[&<>"']/g, (c) => (
-      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
-    ));
-
-    function majApercu() {
-      const lignes = [
-        `<strong>${echapper(el.dxDocType.value)} n° ${echapper(el.dxDocNum.value || '—')}</strong> — Émis le ${echapper(el.dxDocDate.value || '—')} — Validité / Échéance : ${echapper(el.dxDocEcheance.value || '—')}`,
-        `Nature des opérations : ${echapper(el.dxNatureOp.value)}${el.dxDocPrestaDate.value ? ` — Date d'intervention : ${echapper(el.dxDocPrestaDate.value)}` : ''}`,
-        el.dxDocCmd.value ? `Bon de commande : ${echapper(el.dxDocCmd.value)}` : '',
-        el.dxClientSiren.value ? `Identification client pro (SIREN / TVA) : ${echapper(el.dxClientSiren.value)}` : '',
-        el.dxChantierAdresse.value ? `Adresse du chantier / livraison : ${echapper(el.dxChantierAdresse.value)}` : '',
-        `Règlement : ${echapper(el.dxPaiementMode.value)}${el.dxIban.value ? ` (${echapper(el.dxIban.value)})` : ''} — Escompte : ${echapper(el.dxEscompte.value || 'Néant')}`,
-        `Retard de paiement : pénalités au taux de ${echapper(el.dxPenalites.value)}. Entre professionnels : indemnité forfaitaire de recouvrement de 40 € (art. L.441-10 C. com.).`,
-        el.dxAssurance.value ? `Assurance professionnelle : ${echapper(el.dxAssurance.value)}` : ''
-      ].filter(Boolean);
-      apercu.innerHTML = lignes.join('<br>');
-    }
-
-    ids.forEach((id) => {
-      el[id].addEventListener('input', majApercu);
-      el[id].addEventListener('change', majApercu);
-    });
-    majApercu();
-  })();
-</script>
-
+    renderCards();
+    syncTrade();
+  </script>
 </body>
 </html>
