@@ -683,6 +683,345 @@
         </div>
         <p class="note" id="voiceStatus">Sur téléphone, vous pouvez aussi utiliser le micro du clavier.</p>
       </section>
+<style>
+  .dx-metiers-bloc {
+    margin: 28px 0;
+    padding: 24px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #f8faf8 0%, #ffffff 100%);
+    border: 1px solid #dce5de;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+    font-family: inherit;
+  }
+  .dx-metiers-bloc h2 {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+  }
+  .dx-metiers-sous {
+    margin: 0 0 18px;
+    color: #4b5563;
+    font-size: 0.94rem;
+  }
+  .dx-metiers-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .dx-metier-carte {
+    text-align: left;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .dx-metier-carte:hover {
+    transform: translateY(-2px);
+    border-color: #166534;
+    box-shadow: 0 6px 16px rgba(22, 101, 52, 0.08);
+  }
+  .dx-metier-carte.active {
+    border-color: #166534;
+    background: #f0fdf4;
+    box-shadow: 0 0 0 2px rgba(22, 101, 52, 0.15);
+  }
+  .dx-metier-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #166534;
+    background: #dcfce7;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .dx-metier-carte strong {
+    display: block;
+    font-size: 1rem;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+  .dx-metier-carte span {
+    display: block;
+    font-size: 0.82rem;
+    color: #4b5563;
+  }
+  .dx-calc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+  }
+  .dx-calc-table th,
+  .dx-calc-table td {
+    padding: 8px 6px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+  }
+  .dx-calc-table input,
+  .dx-calc-table select {
+    width: 100%;
+    max-width: 110px;
+    padding: 6px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: inherit;
+  }
+  .dx-calc-pied {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 8px;
+  }
+  .dx-calc-total {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #166534;
+  }
+  .dx-calc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .dx-btn-vert {
+    background: #166534;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .dx-btn-clair {
+    background: #dcfce7;
+    color: #166534;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .dx-calc-msg {
+    width: 100%;
+    font-size: 0.85rem;
+    color: #166534;
+    font-weight: 600;
+  }
+</style>
+
+<section class="dx-metiers-bloc" id="dx-calculateur-metiers">
+  <h2>Calculateur rapide par métier (artisans de partout)</h2>
+  <p class="dx-metiers-sous">
+    Choisissez une spécialité, ajustez les quantités et vos propres prix unitaires HT, puis injectez les lignes dans le devis.
+  </p>
+
+  <div class="dx-metiers-grille" id="dx-metiers-grille"></div>
+
+  <div style="overflow-x:auto;">
+    <table class="dx-calc-table">
+      <thead>
+        <tr>
+          <th>Poste</th>
+          <th>Qté</th>
+          <th>Unité</th>
+          <th>PU HT (€)</th>
+          <th>TVA</th>
+          <th>Total HT</th>
+        </tr>
+      </thead>
+      <tbody id="dx-calc-lignes"></tbody>
+    </table>
+  </div>
+
+  <div class="dx-calc-pied">
+    <div class="dx-calc-total" id="dx-calc-total">Total HT : 0,00 €</div>
+    <div class="dx-calc-actions">
+      <button type="button" class="dx-btn-vert" id="dx-inserer-devis">
+        + Ajouter ces lignes au devis
+      </button>
+      <button type="button" class="dx-btn-clair" id="dx-copier-lignes">
+        Copier le détail
+      </button>
+    </div>
+    <div class="dx-calc-msg" id="dx-calc-msg" aria-live="polite"></div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const euro = (n) => new Intl.NumberFormat('fr-FR', {
+      style: 'currency',
+      currency: 'EUR'
+    }).format(n);
+
+    const MODELES_METIERS = {
+      paysagiste: {
+        badge: 'Extérieurs',
+        nom: 'Paysagiste',
+        resume: 'Préparation de sol, mélanges, paillage, évacuation déchets verts et transport.',
+        postes: [
+          { label: 'Préparation de terrain & plantation', qte: 50, unite: 'm²', pu: 12, tva: 20 },
+          { label: 'Mélange terre végétale / compost', qte: 2, unite: 'm³', pu: 55, tva: 20 },
+          { label: 'Fourniture & pose paillage', qte: 1, unite: 'm³', pu: 75, tva: 20 },
+          { label: 'Évacuation déchets verts / plateforme', qte: 2, unite: 'm³', pu: 35, tva: 20 },
+          { label: 'Transport & déplacement aller-retour', qte: 25, unite: 'km', pu: 1.2, tva: 20 }
+        ]
+      },
+      debarras: {
+        badge: 'Tri & enlèvement',
+        nom: 'Entreprise de débarras',
+        resume: 'Manutention, étages, transport camion, frais de déchetterie et reprise.',
+        postes: [
+          { label: 'Manutention, tri & chargement', qte: 12, unite: 'm³', pu: 30, tva: 20 },
+          { label: 'Majoration accès / étages sans ascenseur', qte: 12, unite: 'm³', pu: 15, tva: 20 },
+          { label: 'Frais de déchetterie professionnelle', qte: 12, unite: 'm³', pu: 32, tva: 20 },
+          { label: 'Transport camion aller-retour', qte: 30, unite: 'km', pu: 1.4, tva: 20 },
+          { label: 'Balayage & remise au propre', qte: 1, unite: 'ens', pu: 80, tva: 20 },
+          { label: 'Déduction valorisation / reprise objets', qte: 1, unite: 'ens', pu: 0, tva: 20 }
+        ]
+      },
+      elagueur: {
+        badge: 'Arbres',
+        nom: 'Élagueur grimpeur',
+        resume: 'Élagage, abattage, broyage des branches et évacuation du bois.',
+        postes: [
+          { label: 'Élagage / taille raisonnée', qte: 2, unite: 'u', pu: 140, tva: 20 },
+          { label: 'Broyage & évacuation des branches', qte: 2, unite: 'm³', pu: 38, tva: 20 },
+          { label: 'Transport matériel', qte: 20, unite: 'km', pu: 1.2, tva: 20 }
+        ]
+      },
+      nettoyage: {
+        badge: 'Remise au propre',
+        nom: 'Nettoyage extérieur',
+        resume: 'Haute pression, mélange anti-mousse et fin de chantier.',
+        postes: [
+          { label: 'Nettoyage haute pression allées / terrasse', qte: 80, unite: 'm²', pu: 5.5, tva: 20 },
+          { label: 'Mélange traitement anti-mousse', qte: 80, unite: 'm²', pu: 3, tva: 20 },
+          { label: 'Transport & déplacement', qte: 20, unite: 'km', pu: 1.1, tva: 20 }
+        ]
+      },
+      macon: {
+        badge: 'Maçonnerie légère',
+        nom: 'Maçon paysager',
+        resume: 'Dallage, murets, mélange sable/gravier/ciment et gravats.',
+        postes: [
+          { label: 'Pose dallage / pavage / bordures', qte: 25, unite: 'm²', pu: 42, tva: 10 },
+          { label: 'Mélange sable / gravier / ciment', qte: 2, unite: 'm³', pu: 115, tva: 10 },
+          { label: 'Évacuation gravats', qte: 1.5, unite: 'm³', pu: 46, tva: 10 },
+          { label: 'Transport matériaux', qte: 25, unite: 'km', pu: 1.3, tva: 10 }
+        ]
+      },
+      multiservice: {
+        badge: 'Petits travaux',
+        nom: 'Homme toutes mains',
+        resume: 'Montage, réparations courantes, fournitures et déplacement.',
+        postes: [
+          { label: "Main-d'œuvre petits travaux", qte: 4, unite: 'h', pu: 40, tva: 10 },
+          { label: 'Petites fournitures & visserie', qte: 1, unite: 'ens', pu: 35, tva: 20 },
+          { label: 'Déplacement', qte: 15, unite: 'km', pu: 1, tva: 10 }
+        ]
+      }
+    };
+
+    const grille = document.getElementById('dx-metiers-grille');
+    const tbody = document.getElementById('dx-calc-lignes');
+    const totalEl = document.getElementById('dx-calc-total');
+    const msgEl = document.getElementById('dx-calc-msg');
+
+    let actif = 'paysagiste';
+    let etat = structuredClone(MODELES_METIERS);
+
+    function renderGrille() {
+      grille.innerHTML = Object.entries(etat).map(([cle, m]) => `
+        <button type="button" class="dx-metier-carte ${cle === actif ? 'active' : ''}" data-metier="${cle}">
+          <span class="dx-metier-badge">${m.badge}</span>
+          <strong>${m.nom}</strong>
+          <span>${m.resume}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderLignes() {
+      const postes = etat[actif].postes;
+      tbody.innerHTML = postes.map((p, i) => `
+        <tr>
+          <td>${p.label}</td>
+          <td><input type="number" step="0.5" min="0" value="${p.qte}" data-i="${i}" data-champ="qte"></td>
+          <td>${p.unite}</td>
+          <td><input type="number" step="0.5" value="${p.pu}" data-i="${i}" data-champ="pu"></td>
+          <td>
+            <select data-i="${i}" data-champ="tva">
+              ${[0, 5.5, 10, 20].map((t) => `<option value="${t}" ${Number(p.tva) === t ? 'selected' : ''}>${t} %</option>`).join('')}
+            </select>
+          </td>
+          <td><strong>${euro(p.qte * p.pu)}</strong></td>
+        </tr>
+      `).join('');
+      majTotal();
+    }
+
+    function majTotal() {
+      const total = etat[actif].postes.reduce((s, p) => s + (Number(p.qte) || 0) * (Number(p.pu) || 0), 0);
+      totalEl.textContent = `Total HT estimé : ${euro(total)}`;
+    }
+
+    grille.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-metier]');
+      if (!btn) return;
+      actif = btn.dataset.metier;
+      msgEl.textContent = '';
+      renderGrille();
+      renderLignes();
+    });
+
+    tbody.addEventListener('input', (e) => {
+      const i = Number(e.target.dataset.i);
+      const champ = e.target.dataset.champ;
+      if (Number.isNaN(i) || !champ) return;
+      etat[actif].postes[i][champ] = Number(e.target.value) || 0;
+      const p = etat[actif].postes[i];
+      e.target.closest('tr').lastElementChild.innerHTML = `<strong>${euro(p.qte * p.pu)}</strong>`;
+      majTotal();
+    });
+
+    function lignesActives() {
+      return etat[actif].postes.filter((p) => Number(p.qte) > 0 && Number(p.pu) !== 0);
+    }
+
+    document.getElementById('dx-inserer-devis').addEventListener('click', async () => {
+      const lignes = lignesActives();
+      if (typeof window.ajouterLigneDevis === 'function') {
+        lignes.forEach((p) => window.ajouterLigneDevis(p.label, p.qte, p.unite, p.pu, p.tva));
+        msgEl.textContent = `${lignes.length} lignes ajoutées au devis.`;
+        return;
+      }
+      const texte = lignes
+        .map((p) => `${p.label} | ${p.qte} ${p.unite} | ${p.pu} € HT | TVA ${p.tva}%`)
+        .join('\n');
+      try {
+        await navigator.clipboard.writeText(texte);
+        msgEl.textContent = 'Lignes copiées : il ne reste qu’à brancher window.ajouterLigneDevis sur votre fonction existante.';
+      } catch {
+        msgEl.textContent = 'Branchez window.ajouterLigneDevis sur la fonction liée au bouton « + Ajouter une ligne ».';
+      }
+    });
+
+    document.getElementById('dx-copier-lignes').addEventListener('click', async () => {
+      const texte = lignesActives()
+        .map((p) => `- ${p.label} : ${p.qte} ${p.unite} x ${euro(p.pu)} HT (TVA ${p.tva} %)`)
+        .join('\n');
+      await navigator.clipboard.writeText(texte);
+      msgEl.textContent = 'Détail copié dans le presse-papiers.';
+    });
+
+    renderGrille();
+    renderLignes();
+  })();
+</script>
 
       <section>
         <h2>3. Tarifs favoris (ajout en 1 tap)</h2>
