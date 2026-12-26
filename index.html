@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ProDevis Artisans — 13 Corps de Métiers & Devis Complets A4 (Bleu Roi)</title>
+  <title>ProDevis Artisans — 13 Corps de Métiers, Photos & Abonnement 25 €/mois</title>
   <style>
     :root {
       --bg: #f2f6fc;
@@ -98,9 +98,9 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 15px;
       flex-wrap: wrap;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
     }
 
     .nav-links a {
@@ -219,7 +219,7 @@
 
     .stat-card strong {
       display: block;
-      font-size: 1.45rem;
+      font-size: 1.42rem;
     }
 
     .stat-card span {
@@ -228,7 +228,7 @@
     }
 
     section.block {
-      padding: 42px 0;
+      padding: 40px 0;
     }
 
     .section-head {
@@ -248,7 +248,43 @@
     .section-head p {
       color: var(--muted);
       font-size: 0.92rem;
-      max-width: 680px;
+      max-width: 690px;
+    }
+
+    .price-banner {
+      background: linear-gradient(135deg, #f5f9ff 0%, #ffffff 55%);
+      border: 2px solid var(--royal);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .price-amount {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--royal-dark);
+      margin: 4px 0 8px;
+    }
+
+    .price-amount small {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 8px 0;
+      font-size: 0.88rem;
+    }
+
+    .check-list li {
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
     }
 
     .toolbar {
@@ -299,7 +335,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -312,6 +348,41 @@
       box-shadow: var(--shadow-md);
     }
 
+    .card-media {
+      position: relative;
+      height: 158px;
+      background: linear-gradient(135deg, #0b1f4d, #1d4ed8 70%, #38bdf8);
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-media-tag {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      background: rgba(11, 31, 77, 0.84);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
     .card-top {
       display: flex;
       align-items: center;
@@ -320,20 +391,20 @@
     }
 
     .company-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
       background: linear-gradient(135deg, #0f296b, #2563eb);
       color: #ffffff;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 5px 12px rgba(29, 78, 216, 0.25);
+      box-shadow: 0 5px 12px rgba(29, 78, 216, 0.22);
     }
 
     .company-logo svg {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -341,35 +412,22 @@
       stroke-linejoin: round;
     }
 
-    .cat-pill {
-      display: inline-block;
-      background: var(--soft);
-      color: var(--royal-dark);
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 2px;
-    }
-
     .trade-card h3 {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       color: var(--navy);
       line-height: 1.2;
     }
 
     .company-sub {
-      font-size: 0.83rem;
+      font-size: 0.81rem;
       color: var(--royal);
       font-weight: 700;
-      margin-bottom: 8px;
     }
 
     .rate-list {
       list-style: none;
       border-top: 1px solid var(--border);
-      margin-bottom: 10px;
+      margin: 8px 0 10px;
     }
 
     .rate-list li {
@@ -611,10 +669,37 @@
       font-size: 0.85rem;
     }
 
+    details.legal-accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    details.legal-accordion summary {
+      font-weight: 800;
+      color: var(--navy);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    details.legal-accordion p,
+    details.legal-accordion ul {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    details.legal-accordion ul {
+      padding-left: 18px;
+    }
+
     footer {
       background: var(--navy);
       color: rgba(255, 255, 255, 0.84);
-      padding: 28px 0;
+      padding: 32px 0;
       font-size: 0.84rem;
       border-top: 4px solid var(--royal-bright);
     }
@@ -624,13 +709,14 @@
     }
 
     @media (max-width: 860px) {
-      .hero-grid {
+      .hero-grid,
+      .price-banner {
         grid-template-columns: 1fr;
       }
     }
 
     @media print {
-      .topbar, .hero, #metiers, #historique, footer, #quoteForm, .trade-tabs, .no-print {
+      .topbar, .hero, #abonnement, #metiers, #historique, #conditions, footer, #quoteForm, .trade-tabs, .no-print {
         display: none !important;
       }
       body {
@@ -663,10 +749,11 @@
         <span>ProDevis Artisans</span>
       </a>
       <div class="nav-links">
+        <a href="#abonnement">Abonnement 25 €/mois</a>
         <a href="#metiers">13 Métiers</a>
         <a href="#generateur">Onglets Devis</a>
-        <a href="#historique">Historique</a>
-        <a href="#generateur" class="btn btn-white" style="padding:7px 12px;font-size:0.82rem;">Ouvrir un devis</a>
+        <a href="#conditions">Conditions &amp; Mentions</a>
+        <a href="#abonnement" class="btn btn-white" style="padding:7px 12px;font-size:0.82rem;">S'abonner — 25 €/mois</a>
       </div>
     </div>
   </nav>
@@ -674,51 +761,80 @@
   <header class="hero" id="accueil">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Thème Bleu Roi • Référentiel Île-de-France</span>
+        <span class="eyebrow">Abonnement unique 25 €/mois • Devis réservés aux abonnés</span>
         <h1>Vos travaux, votre jardin et votre déménagement chiffrés au juste prix, sans surprise.</h1>
-        <p>Accédez à 13 corps de métiers qualifiés en Île-de-France : main-d'œuvre, fournitures, engins de chantier et évacuation des déchets détaillés ligne par ligne sur un devis A4 clair, signé et prêt à démarrer.</p>
+        <p>Accédez à 13 corps de métiers illustrés en Île-de-France : main-d'œuvre, fournitures, engins de chantier et évacuation des déchets détaillés ligne par ligne sur un devis A4 clair, signé et prêt à démarrer.</p>
         <div class="hero-actions">
-          <a href="#metiers" class="btn btn-white">Voir les 13 métiers</a>
-          <a href="#generateur" class="btn btn-ghost">Accéder aux onglets devis</a>
+          <a href="#abonnement" class="btn btn-white">Activer l'abonnement (25 €/mois)</a>
+          <a href="#metiers" class="btn btn-ghost">Voir les 13 métiers en images</a>
         </div>
       </div>
       <div class="hero-stats">
         <div class="stat-card">
-          <strong>13</strong>
-          <span>Corps de métiers avec logo dédié</span>
+          <strong>25 €/mois</strong>
+          <span>Accès complet aux devis &amp; fiches</span>
         </div>
         <div class="stat-card">
-          <strong>13 onglets</strong>
-          <span>Devis multi-postes propres à chacun</span>
+          <strong>0 %</strong>
+          <span>Commission sur les chantiers signés</span>
         </div>
         <div class="stat-card">
-          <strong>Engins inclus</strong>
-          <span>Mini-pelle, benne, nacelle, camion</span>
+          <strong>13 métiers</strong>
+          <span>Photos dédiées, logos &amp; onglets</span>
         </div>
         <div class="stat-card">
           <strong>Export A4</strong>
-          <span>Impression propre & historique local</span>
+          <span>Impression propre &amp; historique local</span>
         </div>
       </div>
     </div>
   </header>
 
   <main>
+    <section class="block" id="abonnement">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Abonnement unique à 25 € / mois (accès payant aux devis)</h2>
+            <p>La génération, l'édition et l'export A4 des devis sur les 13 corps de métiers sont inclus exclusivement dans l'abonnement mensuel à 25 € / mois, sans engagement de durée et sans commission sur vos chantiers.</p>
+          </div>
+        </div>
+
+        <div class="price-banner">
+          <div>
+            <span style="display:inline-block;background:var(--soft);color:var(--royal-dark);font-size:0.74rem;font-weight:800;text-transform:uppercase;padding:3px 10px;border-radius:999px;">Formule Pro tout compris</span>
+            <div class="price-amount">25 € <small>/ mois (sans engagement)</small></div>
+            <ul class="check-list">
+              <li>Génération et export PDF A4 des devis sur les 13 onglets métiers</li>
+              <li>Fiche entreprise illustrée avec photo métier, logo, SIRET et parc d'engins</li>
+              <li>Mémorisation automatique des coordonnées, assurances et médiateur</li>
+              <li>0 % de commission sur les chantiers • Résiliation avant échéance mensuelle</li>
+            </ul>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button type="button" class="btn" id="openSubBtn" style="padding:12px 16px;">Activer l'abonnement à 25 €/mois</button>
+            <a href="#generateur" class="btn btn-soft" style="padding:10px 14px;">Accéder aux 13 onglets de devis</a>
+            <div id="subNotice" class="legal-note hidden" style="margin:0;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="block" id="metiers">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Catalogue rangé des 13 corps de métiers</h2>
-            <p>Chaque carte ouvre directement l'onglet de devis correspondant avec les lignes réelles du métier et son entreprise associée.</p>
+            <h2>Catalogue illustré des 13 corps de métiers</h2>
+            <p>Chaque carte affiche une image dédiée au métier (remplaçable par vos propres photos dans <code>images/&lt;metier&gt;.jpg</code>), son logo et un bouton vers son onglet de devis.</p>
           </div>
         </div>
 
         <div class="toolbar">
           <div class="filters" role="group" aria-label="Filtrer par famille">
             <button type="button" class="filter-btn active" data-filter="all">Tous (13)</button>
-            <button type="button" class="filter-btn" data-filter="exterieur">Espaces verts & Arbres</button>
-            <button type="button" class="filter-btn" data-filter="logistique">Déménagement, Débarras & Propreté</button>
-            <button type="button" class="filter-btn" data-filter="batiment">Gros œuvre & Second œuvre</button>
+            <button type="button" class="filter-btn" data-filter="exterieur">Espaces verts &amp; Arbres</button>
+            <button type="button" class="filter-btn" data-filter="logistique">Déménagement, Débarras &amp; Propreté</button>
+            <button type="button" class="filter-btn" data-filter="batiment">Gros œuvre &amp; Second œuvre</button>
           </div>
           <input type="search" id="searchInput" class="search-input" placeholder="Rechercher un métier, peintre, engin...">
         </div>
@@ -731,7 +847,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Devis complets par onglet métier</h2>
+            <h2>Devis complets par onglet métier (inclus dans l'abonnement 25 €/mois)</h2>
             <p>Basculez d'un onglet à l'autre : chaque métier conserve ses propres modifications de lignes tant que la page reste ouverte.</p>
           </div>
         </div>
@@ -743,7 +859,7 @@
             <div class="sub-heading" style="margin-top:0;">1. Identité de l'entreprise du métier sélectionné</div>
             <div class="form-grid">
               <div>
-                <label for="companyName">Raison sociale & forme juridique</label>
+                <label for="companyName">Raison sociale &amp; forme juridique</label>
                 <input id="companyName" required>
               </div>
               <div>
@@ -761,11 +877,11 @@
             </div>
             <div class="form-grid">
               <div>
-                <label for="companyContact">Téléphone & e-mail professionnel</label>
+                <label for="companyContact">Téléphone &amp; e-mail professionnel</label>
                 <input id="companyContact" required>
               </div>
               <div>
-                <label for="companyInsurance">Assurance, assureur & zone couverte</label>
+                <label for="companyInsurance">Assurance, assureur &amp; zone couverte</label>
                 <input id="companyInsurance" required>
               </div>
               <div>
@@ -778,7 +894,7 @@
               </div>
             </div>
 
-            <div class="sub-heading">2. Client, chantier & fiscalité</div>
+            <div class="sub-heading">2. Client, chantier &amp; fiscalité</div>
             <div class="form-grid">
               <div>
                 <label for="clientType">Statut du client</label>
@@ -883,7 +999,7 @@
             </div>
 
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;">
-              <strong id="activeTradeTitle" style="color:var(--royal-dark);font-size:0.9rem;">3. Postes détaillés du devis</strong>
+              <strong id="activeTradeTitle" style="color:var(--royal-dark);font-size:0.9rem;">3. Postes détaillés du devis (abonnement 25 €/mois)</strong>
               <button type="button" class="btn btn-soft" id="addLineBtn">+ Ajouter un poste</button>
             </div>
 
@@ -912,7 +1028,7 @@
             </div>
 
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <button type="submit" class="btn">Générer et sauvegarder le devis A4</button>
+              <button type="submit" class="btn">Générer le devis A4 (abonnement 25 €/mois)</button>
               <button type="button" class="btn btn-soft" id="resetTradeBtn">Réinitialiser les lignes types de ce métier</button>
               <button type="button" class="btn btn-soft" id="saveProfileBtn">Mémoriser mes coordonnées pro</button>
             </div>
@@ -937,18 +1053,54 @@
         </div>
       </div>
     </section>
+
+    <section class="block" id="conditions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Conditions générales, abonnement &amp; mentions légales</h2>
+            <p>Modèles prêts à compléter avec l'identité exacte de l'éditeur avant mise en ligne publique.</p>
+          </div>
+        </div>
+
+        <details class="legal-accordion" open>
+          <summary>Conditions générales d'abonnement (25 € / mois) et service de devis payant</summary>
+          <ul>
+            <li><strong>Service de devis payant :</strong> l'édition, la personnalisation multi-postes et l'export A4 des devis sont compris exclusivement dans l'abonnement mensuel payant à <strong>25 € / mois</strong>.</li>
+            <li><strong>Contenu de l'abonnement :</strong> accès aux 13 onglets métiers, fiche entreprise illustrée (image dédiée, logo, SIRET, zone, engins), mémorisation locale des coordonnées et 0 % de commission sur les chantiers signés.</li>
+            <li><strong>Résiliation et renouvellement :</strong> reconduction mensuelle sans engagement de durée, résiliable à tout moment avant la prochaine échéance mensuelle, sans pénalité. Tout mois entamé reste dû jusqu'à son terme.</li>
+            <li><strong>Responsabilité :</strong> chaque artisan ou entreprise reste seul responsable de ses prix unitaires, assurances (RC Pro / décennale), autorisations de voirie et travaux exécutés.</li>
+          </ul>
+        </details>
+
+        <details class="legal-accordion">
+          <summary>Mentions légales de la plateforme</summary>
+          <p>Éditeur : [Raison sociale et forme juridique] — Capital : [Montant €] — SIRET / RCS : [Numéro et ville] — Siège social : [Adresse complète] — Contact : [Téléphone et e-mail] — Directeur de la publication : [Nom et prénom] — Hébergeur : [Nom, adresse et téléphone de l'hébergeur].</p>
+        </details>
+
+        <details class="legal-accordion">
+          <summary>Politique de confidentialité &amp; données personnelles (RGPD)</summary>
+          <p>Dans cette version autonome, vos coordonnées professionnelles mémorisées et votre historique de devis sont enregistrés uniquement en local dans votre navigateur (<code>localStorage</code>), sans envoi vers un serveur tiers. Pour une version connectée, indiquez la base légale, la durée de conservation et le contact permettant d'exercer les droits d'accès, de rectification, d'opposition et d'effacement (ainsi que le recours auprès de la CNIL).</p>
+        </details>
+
+        <details class="legal-accordion">
+          <summary>Rétractation, garanties légales &amp; médiation de la consommation</summary>
+          <p>Conformément au Code de la consommation, un consommateur concluant un contrat hors établissement dispose en principe d'un délai de 14 jours pour se rétracter (hors exceptions légales, notamment travaux urgents expressément demandés). En cas de litige non résolu après réclamation écrite, le consommateur peut saisir le médiateur de la consommation désigné sur le devis selon les conditions prévues par la loi.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-      <span><strong>ProDevis Artisans</strong> — Bleu Roi • 13 corps de métiers avec onglets dédiés</span>
-      <span>Repères tarifaires indicatifs Île-de-France — À confirmer après visite technique.</span>
+      <span><strong>ProDevis Artisans</strong> — Bleu Roi • Abonnement Pro 25 €/mois (devis inclus)</span>
+      <span>13 corps de métiers illustrés • Repères tarifaires indicatifs Île-de-France.</span>
     </div>
   </footer>
 
   <script>
-    const STORAGE_PROFILE = "prodevis_profile_v2";
-    const STORAGE_HISTORY = "prodevis_history_v2";
+    const STORAGE_PROFILE = "prodevis_profile_v4";
+    const STORAGE_HISTORY = "prodevis_history_v4";
 
     const DEFAULT_PROFILE = {
       siret: "000 000 000 00000 — RM / RCS Nanterre",
@@ -959,19 +1111,19 @@
     };
 
     const LOGOS = {
-      demenagement: `<svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="10" rx="1"></rect><path d="M15 9h4l3 3v4h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>`,
-      paysagiste: `<svg viewBox="0 0 24 24"><path d="M12 21V9"></path><path d="M12 13C7 13 4 9 4 4c5 0 8 3 8 9z"></path><path d="M12 10c4 0 8-3 8-7-4 0-8 2-8 7z"></path></svg>`,
-      debarras: `<svg viewBox="0 0 24 24"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M6 7l1 13h10l1-13"></path><path d="M10 11v6M14 11v6"></path></svg>`,
-      macon: `<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5"></rect><rect x="3" y="10" width="8" height="5"></rect><rect x="13" y="10" width="8" height="5"></rect><rect x="3" y="16" width="18" height="4"></rect></svg>`,
-      electricien: `<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"></path></svg>`,
-      elagueur: `<svg viewBox="0 0 24 24"><path d="M12 22v-6"></path><path d="M12 3l6 7h-3l4 6H5l4-6H6l6-7z"></path></svg>`,
-      "macon-paysager": `<svg viewBox="0 0 24 24"><path d="M3 18h18"></path><path d="M5 18v-5h6v5M13 18v-8h6v8"></path><path d="M3 8l9-4 9 4"></path></svg>`,
-      nettoyage: `<svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg>`,
-      multiservices: `<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-3-3 2.6-2.6z"></path></svg>`,
-      plombier: `<svg viewBox="0 0 24 24"><path d="M4 10h8a4 4 0 0 1 4 4v6"></path><path d="M4 14h8v6"></path><path d="M8 6v4M6 6h4"></path></svg>`,
-      couvreur: `<svg viewBox="0 0 24 24"><path d="M2 12L12 4l10 8"></path><path d="M5 10v10h14V10"></path><path d="M9 14h6"></path></svg>`,
-      carreleur: `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"></rect><rect x="13" y="3" width="8" height="8"></rect><rect x="3" y="13" width="8" height="8"></rect><rect x="13" y="13" width="8" height="8"></rect></svg>`,
-      peintre: `<svg viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="5" rx="1"></rect><path d="M17 6.5h3v4.5h-9v3"></path><rect x="9.5" y="14" width="3" height="6" rx="1"></rect></svg>`
+      demenagement: '<svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="10" rx="1"></rect><path d="M15 9h4l3 3v4h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>',
+      paysagiste: '<svg viewBox="0 0 24 24"><path d="M12 21V9"></path><path d="M12 13C7 13 4 9 4 4c5 0 8 3 8 9z"></path><path d="M12 10c4 0 8-3 8-7-4 0-8 2-8 7z"></path></svg>',
+      debarras: '<svg viewBox="0 0 24 24"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M6 7l1 13h10l1-13"></path><path d="M10 11v6M14 11v6"></path></svg>',
+      macon: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5"></rect><rect x="3" y="10" width="8" height="5"></rect><rect x="13" y="10" width="8" height="5"></rect><rect x="3" y="16" width="18" height="4"></rect></svg>',
+      electricien: '<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"></path></svg>',
+      elagueur: '<svg viewBox="0 0 24 24"><path d="M12 22v-6"></path><path d="M12 3l6 7h-3l4 6H5l4-6H6l6-7z"></path></svg>',
+      "macon-paysager": '<svg viewBox="0 0 24 24"><path d="M3 18h18"></path><path d="M5 18v-5h6v5M13 18v-8h6v8"></path><path d="M3 8l9-4 9 4"></path></svg>',
+      nettoyage: '<svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg>',
+      multiservices: '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-3-3 2.6-2.6z"></path></svg>',
+      plombier: '<svg viewBox="0 0 24 24"><path d="M4 10h8a4 4 0 0 1 4 4v6"></path><path d="M4 14h8v6"></path><path d="M8 6v4M6 6h4"></path></svg>',
+      couvreur: '<svg viewBox="0 0 24 24"><path d="M2 12L12 4l10 8"></path><path d="M5 10v10h14V10"></path><path d="M9 14h6"></path></svg>',
+      carreleur: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"></rect><rect x="13" y="3" width="8" height="8"></rect><rect x="3" y="13" width="8" height="8"></rect><rect x="13" y="13" width="8" height="8"></rect></svg>',
+      peintre: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="5" rx="1"></rect><path d="M17 6.5h3v4.5h-9v3"></path><rect x="9.5" y="14" width="3" height="6" rx="1"></rect></svg>'
     };
 
     const TRADES = [
@@ -1263,129 +1415,4 @@
     const escapeHtml = (s) =>
       String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-    function loadProfile() {
-      try {
-        return { ...DEFAULT_PROFILE, ...JSON.parse(localStorage.getItem(STORAGE_PROFILE) || "{}") };
-      } catch {
-        return { ...DEFAULT_PROFILE };
-      }
-    }
-
-    function getHistory() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_HISTORY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function currentTrade() {
-      return TRADES.find((t) => t.id === activeTradeId) || TRADES[0];
-    }
-
-    function currentLines() {
-      return linesByTrade[activeTradeId];
-    }
-
-    function renderCatalog() {
-      const q = byId("searchInput").value.trim().toLowerCase();
-      const filtered = TRADES.filter((t) => {
-        const catOk = activeCategory === "all" || t.category === activeCategory;
-        const haystack = `\${t.name} t.company {t.badge} t.fleet {t.lines.map((l) => l[0]).join(" ")}`.toLowerCase();
-        return catOk && (!q || haystack.includes(q));
-      });
-
-      byId("cardsGrid").innerHTML = filtered.map((t) => `
-        <article class="trade-card">
-          <div>
-            <div class="card-top">
-              <div class="company-logo" aria-hidden="true">\${LOGOS[t.id]}</div>
-              <div>
-                <span class="cat-pill">\${escapeHtml(t.badge)}</span>
-                <h3>\${escapeHtml(t.name)}</h3>
-              </div>
-            </div>
-            <div class="company-sub">\${escapeHtml(t.company)}</div>
-            <ul class="rate-list">
-              \${t.lines.slice(0, 4).map((l) => `<li><span>${escapeHtml(l[0])}</span><strong>${formatEuro(l[3])} HT/${escapeHtml(l[1])}</strong></li>`).join("")}
-            </ul>
-            <div class="fleet-note"><strong>Moyens & engins :</strong> \${escapeHtml(t.fleet)}</div>
-          </div>
-          <button type="button" class="btn open-tab-btn" data-id="\${t.id}">Ouvrir l'onglet devis \${escapeHtml(t.name.toLowerCase())}</button>
-        </article>
-      `).join("") || `<div class="panel-box" style="grid-column:1/-1;">Aucun métier ne correspond à « \${escapeHtml(q)} ».</div>`;
-
-      document.querySelectorAll(".open-tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectTradeTab(btn.dataset.id);
-          byId("generateur").scrollIntoView({ behavior: "smooth" });
-        });
-      });
-    }
-
-    function renderTabs() {
-      byId("tradeTabs").innerHTML = TRADES.map((t) => `
-        <button type="button" role="tab" aria-selected="\${t.id === activeTradeId}" class="trade-tab t.id === activeTradeId ? "active" : """ data-tab="{t.id}">
-          \${LOGOS[t.id]}
-          <span>\${escapeHtml(t.name)}</span>
-        </button>
-      `).join("");
-
-      document.querySelectorAll(".trade-tab").forEach((tab) => {
-        tab.addEventListener("click", () => selectTradeTab(tab.dataset.tab));
-      });
-    }
-
-    function selectTradeTab(tradeId) {
-      activeTradeId = tradeId;
-      const t = currentTrade();
-      const profile = loadProfile();
-      byId("companyName").value = t.company;
-      byId("companySiret").value = profile.siret;
-      byId("companyVat").value = profile.vat;
-      byId("companyAddress").value = profile.address;
-      byId("companyContact").value = profile.contact;
-      byId("companyInsurance").value = t.insurance;
-      byId("companyMediator").value = profile.mediator;
-      byId("hourlyHt").value = t.hourlyHt;
-      byId("durationText").value = t.duration;
-      byId("vatRate").value = String(t.defaultVat);
-      byId("activeTradeTitle").textContent = `3. Postes détaillés du devis — t.name ({t.company})`;
-      byId("movingFields").classList.toggle("hidden", t.id !== "demenagement");
-      renderTabs();
-      renderLines();
-    }
-
-    function renderLines() {
-      const lines = currentLines();
-      byId("linesBody").innerHTML = lines.map((line, i) => `
-        <tr>
-          <td><input value="escapeHtml(line.label)" data-idx="{i}" data-field="label"></td>
-          <td><input value="escapeHtml(line.unit)" data-idx="{i}" data-field="unit"></td>
-          <td class="num"><input type="number" min="0" step="0.5" value="line.qty" data-idx="{i}" data-field="qty" style="text-align:right;"></td>
-          <td class="num"><input type="number" min="0" step="0.1" value="line.pu" data-idx="{i}" data-field="pu" style="text-align:right;"></td>
-          <td class="num" id="lineTotali">{formatEuro(line.qty * line.pu)}</td>
-          <td><button type="button" class="btn btn-soft" data-remove="\${i}" title="Supprimer">×</button></td>
-        </tr>
-      `).join("");
-
-      byId("linesBody").querySelectorAll("input").forEach((input) => {
-        input.addEventListener("input", () => {
-          const i = Number(input.dataset.idx);
-          const field = input.dataset.field;
-          lines[i][field] = (field === "qty" || field === "pu")
-            ? Math.max(0, Number(input.value) || 0)
-            : input.value;
-          byId(`lineTotal\({i}`).textContent = formatEuro(lines[i].qty * lines[i].pu); updateSummary(); }); });  byId("linesBody").querySelectorAll("[data-remove]").forEach((btn) => { btn.addEventListener("click", () => { if (lines.length > 1) { lines.splice(Number(btn.dataset.remove), 1); renderLines(); } }); });  updateSummary(); }  function computeTotals() { const lines = currentLines(); const totalHt = lines.reduce((sum, l) => sum + l.qty * l.pu, 0); const vatPct = Number(byId("vatRate").value); const vatAmount = totalHt * (vatPct / 100); const totalTtc = totalHt + vatAmount; const hourlyHt = Math.max(0, Number(byId("hourlyHt").value) \vert{}\vert{} 0); const hourlyTtc = hourlyHt * (1 + vatPct / 100); const depositPct = Math.min(50, Math.max(0, Number(byId("depositRate").value) \vert{}\vert{} 0)); return { lineCount: lines.length, totalHt, vatPct, vatAmount, totalTtc, hourlyHt, hourlyTtc, depositPct, depositTtc: totalTtc * (depositPct / 100), balanceTtc: totalTtc * (1 - depositPct / 100) }; }  function updateSummary() { const c = computeTotals(); const vatLabel = c.vatPct === 0 ? "art. 293 B CGI" : `\){c.vatPct} %`;
-      byId("liveSummary").textContent =
-        `c.lineCount postes • Main-d'œuvre : {formatEuro(c.hourlyTtc)} TTC/h • Total HT : formatEuro(c.totalHt) • TVA ({vatLabel}) : \({formatEuro(c.vatAmount)}`; byId("liveTtc").textContent = `\){formatEuro(c.totalTtc)} TTC`;
-    }
-
-    function renderHistory() {
-      const items = getHistory();
-      if (!items.length) {
-        byId("historyList").innerHTML = `<div style="color:var(--muted);font-size:0.86rem;">Aucun devis enregistré pour le moment.</div>`;
-        return;
-      }
-      byId("historyList").innerHTML = items.map((item) => `
-        <div class="history-item
+    function buildTradeBannerSvg(trade) {
