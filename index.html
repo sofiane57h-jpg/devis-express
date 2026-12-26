@@ -748,8 +748,9 @@
     font-size: 0.82rem;
     color: #4b5563;
   }
-  .dx-calc-table {
+    .dx-calc-table {
     width: 100%;
+    min-width: 620px;
     border-collapse: collapse;
     margin-bottom: 14px;
     font-size: 0.9rem;
@@ -759,15 +760,23 @@
     padding: 8px 6px;
     border-bottom: 1px solid #e5e7eb;
     text-align: left;
+    white-space: nowrap;
+  }
+  .dx-calc-table td:first-child {
+    white-space: normal;
+    min-width: 170px;
   }
   .dx-calc-table input,
   .dx-calc-table select {
-    width: 100%;
-    max-width: 110px;
-    padding: 6px 8px;
+    width: 78px;
+    min-width: 72px;
+    padding: 7px 8px;
     border: 1px solid #d1d5db;
     border-radius: 8px;
     font: inherit;
+    box-sizing: border-box;
+  }
+
   }
   .dx-calc-pied {
     display: flex;
