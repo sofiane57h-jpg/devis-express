@@ -338,7 +338,16 @@
           <input id="depositPct" type="number" min="0" max="100" value="30" />
         </div>
       </div>
-      <div class="totals" id="totals"></div>
+      <div class="totals" id="totals"></div>      <div style="margin:14px 0;">
+        <label for="sigCanvas" style="display:block;font-weight:700;margin-bottom:6px;">
+          Signature du client (« Bon pour accord », au doigt ou à la souris)
+        </label>
+        <canvas id="sigCanvas" width="460" height="150" style="width:100%;max-width:460px;height:150px;background:#ffffff;border:1.5px dashed #64748b;border-radius:10px;touch-action:none;display:block;cursor:crosshair;"></canvas>
+        <div class="actions" style="margin-top:8px;">
+          <button type="button" class="btn-soft" id="clearSigBtn">Effacer la signature</button>
+        </div>
+      </div>
+
       <div class="actions">
         <button type="button" class="btn-primary" id="pdfBtn">Générer le PDF / Imprimer</button>
       </div>
