@@ -179,11 +179,11 @@
 
     .hero {
       background:
-        radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.28), transparent 42%),
-        radial-gradient(circle at 18% 90%, rgba(37, 99, 235, 0.35), transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.3), transparent 42%),
+        radial-gradient(circle at 18% 90%, rgba(37, 99, 235, 0.38), transparent 45%),
         linear-gradient(135deg, #09193d 0%, #163682 54%, #1d4ed8 100%);
       color: #ffffff;
-      padding: 64px 0 58px;
+      padding: 68px 0 60px;
       border-bottom: 3px solid var(--sky);
     }
 
@@ -196,29 +196,40 @@
 
     .eyebrow {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       color: #e4f6ff;
-      padding: 4px 13px;
+      padding: 5px 14px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       margin-bottom: 14px;
     }
 
     .hero h1 {
-      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
-      line-height: 1.14;
-      letter-spacing: -0.025em;
+      font-size: clamp(2rem, 3.4vw, 2.9rem);
+      line-height: 1.1;
+      letter-spacing: -0.028em;
       margin-bottom: 14px;
     }
 
     .hero p {
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
       max-width: 630px;
+      margin-bottom: 20px;
+      font-size: 1.02rem;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      list-style: none;
       margin-bottom: 24px;
-      font-size: 1rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #dcebff;
     }
 
     .hero-actions {
@@ -234,23 +245,23 @@
     }
 
     .stat-card {
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 14px;
       padding: 18px;
     }
 
     .stat-card strong {
       display: block;
-      font-size: 1.48rem;
+      font-size: 1.5rem;
       letter-spacing: -0.02em;
       margin-bottom: 2px;
     }
 
     .stat-card span {
       font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.84);
     }
 
     section.block {
@@ -282,6 +293,33 @@
       color: var(--muted);
       font-size: 0.93rem;
       max-width: 680px;
+    }
+
+    .pitch-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .pitch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pitch-card strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .pitch-card span {
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
     .price-banner {
@@ -847,22 +885,27 @@
   <header class="hero" id="accueil">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Abonnement unique 25 €/mois • Devis réservés aux abonnés</span>
-        <h1>Vos travaux, votre jardin et votre déménagement chiffrés au juste prix, sans surprise.</h1>
-        <p>Accédez à 13 corps de métiers qualifiés : main-d'œuvre, fournitures, engins de chantier et évacuation des déchets détaillés ligne par ligne sur un devis A4 clair, signé et prêt à démarrer.</p>
+        <span class="eyebrow">13 corps de métiers • Abonnement unique 25 €/mois • 0 % de commission</span>
+        <h1>Chiffrez vite. Signez net. Encaissez 100 % de vos chantiers.</h1>
+        <p>Fini les devis bâclés et les commissions qui rognent vos marges. En 2 minutes chrono, sortez un devis A4 carré — main-d'œuvre, fournitures, engins et déchets détaillés ligne par ligne — prêt à faire signer sur place ou en PDF.</p>
+        <ul class="hero-points">
+          <li>✓ 13 catégories métiers prêtes à l'emploi</li>
+          <li>✓ Calcul HT, TVA et acompte automatique</li>
+          <li>✓ Zéro intermédiaire sur vos chantiers</li>
+        </ul>
         <div class="hero-actions">
-          <a href="#abonnement" class="btn btn-white">Activer l'abonnement (25 €/mois)</a>
-          <a href="#metiers" class="btn btn-ghost">Voir les 13 catégories métiers</a>
+          <a href="#abonnement" class="btn btn-white">Activer mon accès — 25 €/mois</a>
+          <a href="#metiers" class="btn btn-ghost">Explorer les 13 métiers</a>
         </div>
       </div>
       <div class="hero-stats">
         <div class="stat-card">
           <strong>25 €/mois</strong>
-          <span>Accès complet aux devis &amp; fiches</span>
+          <span>Tarif fixe, sans engagement</span>
         </div>
         <div class="stat-card">
           <strong>0 %</strong>
-          <span>Commission sur les chantiers signés</span>
+          <span>Commission sur vos chantiers</span>
         </div>
         <div class="stat-card">
           <strong>13 métiers</strong>
@@ -882,7 +925,22 @@
         <div class="section-head">
           <div>
             <h2>1. Abonnement unique à 25 € / mois (accès payant aux devis)</h2>
-            <p>La génération, l'édition et l'export A4 des devis sur les 13 corps de métiers sont inclus exclusivement dans l'abonnement mensuel à 25 € / mois, sans engagement de durée et sans commission sur vos chantiers.</p>
+            <p>Un seul prix clair, rentabilisé dès le premier chantier signé. L'édition et l'export A4 des devis sur les 13 corps de métiers sont inclus exclusivement dans l'abonnement mensuel à 25 € / mois.</p>
+          </div>
+        </div>
+
+        <div class="pitch-strip">
+          <div class="pitch-card">
+            <strong>Postes déjà pré-remplis</strong>
+            <span>Chaque métier embarque ses lignes types (pose, fournitures, engins, évacuation) modifiables en un clic.</span>
+          </div>
+          <div class="pitch-card">
+            <strong>Mentions légales intégrées</strong>
+            <span>TVA réduite, conservation des pièces, clauses déménagement et rétractation hors établissement ajoutées selon le cas.</span>
+          </div>
+          <div class="pitch-card">
+            <strong>Marge 100 % conservée</strong>
+            <span>Aucun pourcentage prélevé sur vos factures : vous payez uniquement votre abonnement mensuel fixe.</span>
           </div>
         </div>
 
@@ -1180,8 +1238,8 @@
   </footer>
 
   <script>
-    const STORAGE_PROFILE = "prodevis_profile_v7";
-    const STORAGE_HISTORY = "prodevis_history_v7";
+    const STORAGE_PROFILE = "prodevis_profile_v8";
+    const STORAGE_HISTORY = "prodevis_history_v8";
 
     const DEFAULT_PROFILE = {
       siret: "000 000 000 00000 — RM / RCS",
@@ -1398,40 +1456,4 @@
         defaultVat: 10,
         hourlyHt: 66,
         duration: "1 journée",
-        repairClause: true,
-        decennale: true,
-        lines: [
-          ["Dépose ancien chauffe-eau et pose ballon électrique 200 L", "forfait", 1, 920],
-          ["Remplacement groupe de sécurité et siphon", "forfait", 1, 95],
-          ["Reprise alimentation cuivre / multicouche serti", "ml", 4, 48],
-          ["Mise en eau, purge et contrôle d'étanchéité", "forfait", 1, 75],
-          ["Déplacement et reprise de l'ancien appareil (DEEE)", "forfait", 1, 55]
-        ]
-      },
-      {
-        id: "couvreur",
-        badge: "Toiture & Zinguerie",
-        name: "Couvreur zingueur",
-        company: "Toits Horizon Couverture SAS",
-        fleet: "Monte-matériaux de toit, échafaudage de pied, plieuse zinc",
-        insurance: "RC Pro & Décennale Couverture-Zinguerie (zone couverte)",
-        defaultVat: 10,
-        hourlyHt: 64,
-        duration: "3 jours",
-        repairClause: true,
-        decennale: true,
-        lines: [
-          ["Dépose tuiles abîmées et révision liteaux", "m²", 20, 38],
-          ["Fourniture et pose tuiles terre cuite assorties", "m²", 20, 62],
-          ["Remplacement gouttière zinc demi-ronde développée 33", "ml", 12, 68],
-          ["Monte-matériaux et échafaudage sécurisé", "jour", 2, 130],
-          ["Évacuation gravats de couverture et déplacement", "forfait", 1, 120]
-        ]
-      },
-      {
-        id: "carreleur",
-        badge: "Sols & Faïence",
-        name: "Carreleur",
-        company: "Atelier Grès & Faïence SARL",
-        fleet: "Carrelette électrique à eau, malaxeur, niveau laser",
-        insurance: "RC Pro & Décennale Revêtements d
+        repair
