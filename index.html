@@ -1640,6 +1640,203 @@
 
       window.getSignatureDataUrl = () => (hasInk ? canvas.toDataURL("image/png") : "");
     })();
-  </script>
+  </script><style>
+  .dx-pro-bloc {
+    max-width: 1120px;
+    margin: 22px auto;
+    padding: 20px;
+    border-radius: 14px;
+    background: #f6f9fc;
+    border: 1px solid #cbd8e6;
+    color: #243444;
+    font-family: inherit;
+  }
+  .dx-pro-bloc h3 {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+    color: #2c3e50;
+  }
+  .dx-pro-aide {
+    margin: 0 0 14px;
+    font-size: 0.88rem;
+    color: #4b6075;
+  }
+  .dx-pro-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .dx-pro-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .dx-pro-champ input,
+  .dx-pro-champ select,
+  .dx-pro-champ textarea {
+    font: inherit;
+    font-weight: 400;
+    padding: 8px 10px;
+    border: 1px solid #c3d2e0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #243444;
+  }
+  .dx-pro-large {
+    grid-column: 1 / -1;
+  }
+  .dx-pro-apercu {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px dashed #98adc2;
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+  .dx-pro-apercu strong {
+    color: #2c3e50;
+  }
+  @media print {
+    .dx-pro-bloc {
+      background: #ffffff !important;
+      border: 1px solid #cbd8e6 !important;
+      margin: 12px 0 !important;
+      padding: 12px !important;
+      page-break-inside: avoid;
+    }
+    .dx-pro-bloc h3,
+    .dx-pro-aide,
+    .dx-pro-grille {
+      display: none !important;
+    }
+    .dx-pro-apercu {
+      margin: 0;
+      padding: 0;
+      border: none;
+      font-size: 0.78rem;
+    }
+  }
+</style>
+
+<section class="dx-pro-bloc" id="dx-details-facturation">
+  <h3>Détails entreprise &amp; mentions de facturation</h3>
+  <p class="dx-pro-aide">Ces informations apparaissent automatiquement en bloc légal propre lors de l'export PDF ou de l'impression.</p>
+
+  <div class="dx-pro-grille">
+    <label class="dx-pro-champ">
+      Type de document
+      <select id="dxDocType">
+        <option value="Devis">Devis</option>
+        <option value="Facture">Facture</option>
+        <option value="Facture d'acompte">Facture d'acompte</option>
+      </select>
+    </label>
+    <label class="dx-pro-champ">
+      Numéro (chronologique)
+      <input id="dxDocNum" value="DEV-2026-001">
+    </label>
+    <label class="dx-pro-champ">
+      Date d'émission
+      <input id="dxDocDate" type="date">
+    </label>
+    <label class="dx-pro-champ">
+      Validité devis / Échéance paiement
+      <input id="dxDocEcheance" value="30 jours à compter de l'émission">
+    </label>
+    <label class="dx-pro-champ">
+      Date d'intervention / prestation
+      <input id="dxDocPrestaDate" type="date">
+    </label>
+    <label class="dx-pro-champ">
+      N° bon de commande (si client pro)
+      <input id="dxDocCmd" placeholder="Ex. BC-458">
+    </label>
+    <label class="dx-pro-champ">
+      SIREN / TVA intracom. client (si pro)
+      <input id="dxClientSiren" placeholder="9 chiffres / FR...">
+    </label>
+    <label class="dx-pro-champ">
+      Nature des opérations
+      <select id="dxNatureOp">
+        <option value="Prestations de services">Prestations de services</option>
+        <option value="Livraisons de biens">Livraisons de biens</option>
+        <option value="Livraisons de biens et prestations de services">Biens et prestations de services</option>
+      </select>
+    </label>
+    <label class="dx-pro-champ dx-pro-large">
+      Adresse du chantier / de livraison (si différente de l'adresse de facturation)
+      <input id="dxChantierAdresse" placeholder="Rue, code postal, ville">
+    </label>
+    <label class="dx-pro-champ">
+      Mode de règlement
+      <select id="dxPaiementMode">
+        <option value="Virement bancaire">Virement bancaire</option>
+        <option value="Chèque">Chèque</option>
+        <option value="Carte bancaire">Carte bancaire</option>
+        <option value="Espèces (dans le plafond légal)">Espèces (dans le plafond légal)</option>
+      </select>
+    </label>
+    <label class="dx-pro-champ">
+      IBAN / BIC (pour virement)
+      <input id="dxIban" placeholder="FR76 ....">
+    </label>
+    <label class="dx-pro-champ">
+      Escompte paiement anticipé
+      <input id="dxEscompte" value="Néant">
+    </label>
+    <label class="dx-pro-champ">
+      Pénalités de retard
+      <input id="dxPenalites" value="3 fois le taux d'intérêt légal">
+    </label>
+    <label class="dx-pro-champ dx-pro-large">
+      Assurance professionnelle / Décennale (assureur, n° contrat, zone couverte)
+      <input id="dxAssurance" placeholder="Ex. RC Pro / Décennale — Assureur, contrat n°..., France métropolitaine">
+    </label>
+  </div>
+
+  <div class="dx-pro-apercu" id="dxProApercu"></div>
+</section>
+
+<script>
+  (() => {
+    const ids = [
+      'dxDocType', 'dxDocNum', 'dxDocDate', 'dxDocEcheance', 'dxDocPrestaDate',
+      'dxDocCmd', 'dxClientSiren', 'dxNatureOp', 'dxChantierAdresse',
+      'dxPaiementMode', 'dxIban', 'dxEscompte', 'dxPenalites', 'dxAssurance'
+    ];
+    const el = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
+    const apercu = document.getElementById('dxProApercu');
+    const aujourdhui = new Date().toISOString().slice(0, 10);
+    el.dxDocDate.value = aujourdhui;
+
+    const echapper = (s) => String(s || '').replace(/[&<>"']/g, (c) => (
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+    ));
+
+    function majApercu() {
+      const lignes = [
+        `<strong>${echapper(el.dxDocType.value)} n° ${echapper(el.dxDocNum.value || '—')}</strong> — Émis le ${echapper(el.dxDocDate.value || '—')} — Validité / Échéance : ${echapper(el.dxDocEcheance.value || '—')}`,
+        `Nature des opérations : ${echapper(el.dxNatureOp.value)}${el.dxDocPrestaDate.value ? ` — Date d'intervention : ${echapper(el.dxDocPrestaDate.value)}` : ''}`,
+        el.dxDocCmd.value ? `Bon de commande : ${echapper(el.dxDocCmd.value)}` : '',
+        el.dxClientSiren.value ? `Identification client pro (SIREN / TVA) : ${echapper(el.dxClientSiren.value)}` : '',
+        el.dxChantierAdresse.value ? `Adresse du chantier / livraison : ${echapper(el.dxChantierAdresse.value)}` : '',
+        `Règlement : ${echapper(el.dxPaiementMode.value)}${el.dxIban.value ? ` (${echapper(el.dxIban.value)})` : ''} — Escompte : ${echapper(el.dxEscompte.value || 'Néant')}`,
+        `Retard de paiement : pénalités au taux de ${echapper(el.dxPenalites.value)}. Entre professionnels : indemnité forfaitaire de recouvrement de 40 € (art. L.441-10 C. com.).`,
+        el.dxAssurance.value ? `Assurance professionnelle : ${echapper(el.dxAssurance.value)}` : ''
+      ].filter(Boolean);
+      apercu.innerHTML = lignes.join('<br>');
+    }
+
+    ids.forEach((id) => {
+      el[id].addEventListener('input', majApercu);
+      el[id].addEventListener('change', majApercu);
+    });
+    majApercu();
+  })();
+</script>
+
 </body>
 </html>
