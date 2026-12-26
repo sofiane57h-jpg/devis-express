@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c81" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <title>Devis Express</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1b2430;
+      --muted: #5c6773;
+      --border: #d8dee6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    main { max-width: 720px; margin: 0 auto; }
+    h1 { font-size: 1.4rem; margin: 0 0 12px; color: var(--primary); }
+    h2 { font-size: 1.05rem; margin: 0 0 10px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 8px 0 4px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #fff;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .line {
+      display: grid;
+      grid-template-columns: 2fr 0.7fr 0.9fr 0.8fr auto;
+      gap: 6px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-soft { background: #e8eef5; color: var(--primary); }
+    .btn-del { background: #fdecec; color: #a61b1b; padding: 10px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .totals { text-align: right; font-size: 1rem; line-height: 1.6; margin-top: 10px; }
+    .totals strong { font-size: 1.15rem; color: var(--primary); }
+    .note { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+    #printView { display: none; }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .line { grid-template-columns: 1fr 1fr; }
+      .line input:first-child { grid-column: 1 / -1; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      #editor { display: none; }
+      #printView { display: block; padding: 16px; }
+      table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+      th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+      th.num, td.num { text-align: right; }
+    }
+  </style>
+</head>
+<body>
+  <main id="editor">
+    <h1>Devis Express</h1>
+
+    <section>
+      <h2>1. Ma fiche artisan (sauvegardée sur l’appareil)</h2>
+      <div class="grid">
+        <div>
+          <label for="proName">Nom / Entreprise</label>
+          <input id="proName" placeholder="Ex. Plomberie Martin" />
+        </div>
+        <div>
+          <label for="proSiret">SIRET</label>
+          <input id="proSiret" placeholder="14 chiffres" />
+        </div>
+        <div>
+          <label for="proAddress">Adresse</label>
+          <input id="proAddress" placeholder="Rue, code postal, ville" />
+        </div>
+        <div>
+          <label for="proPhone">Téléphone / E-mail</label>
+          <input id="proPhone" placeholder="06 00 00 00 00" />
+        </div>
+      </div>
+      <label for="vatMode">Régime de TVA</label>
+      <select id="vatMode">
+        <option value="standard">Assujetti à la TVA (par ligne)</option>
+        <option value="franchise">TVA non applicable, art. 293 B du CGI</option>
+      </select>
+    </section>
+
+    <section>
+      <h2>2. Client et chantier</h2>
+      <div class="grid">
+        <div>
+          <label for="quoteNum">Numéro du devis</label>
+          <input id="quoteNum" />
+        </div>
+        <div>
+          <label for="validDays">Validité (jours)</label>
+          <input id="validDays" type="number" min="1" value="30" />
+        </div>
+        <div>
+          <label for="clientName">Nom du client</label>
+          <input id="clientName" placeholder="Ex. Mme Dupont" />
+        </div>
+        <div>
+          <label for="clientAddress">Adresse du chantier</label>
+          <input id="clientAddress" placeholder="Adresse complète" />
+        </div>
+      </div>
+      <label for="voiceNotes">Description rapide (dictée vocale ou clavier)</label>
+      <textarea id="voiceNotes" rows="2" placeholder="Ex. Remplacement chauffe-eau 200 L et 3 h de main-d'œuvre"></textarea>
+      <div class="actions">
+        <button type="button" class="btn-soft" id="dictateBtn">Dicter à la voix</button>
+      </div>
+      <p class="note" id="voiceStatus">Sur téléphone, tu peux aussi utiliser le micro du clavier.</p>
+    </section>
+
+    <section>
+      <h2>3. Lignes du devis</h2>
+      <div id="lines"></div>
+      <div class="actions">
+        <button type="button" class="btn-soft" id="addLineBtn">+ Ajouter une ligne</button>
+      </div>
+      <div class="totals" id="totals"></div>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="pdfBtn">Générer le PDF / Imprimer</button>
+      </div>
+    </section>
+  </main>
+
+  <article id="printView"></article>
+
+  <script>
+    const proFields = ["proName", "proSiret", "proAddress", "proPhone", "vatMode"];
+    const el = (id) => document.getElementById(id);
+    const fmt = (n) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+
+    const savedPro = JSON.parse(localStorage.getItem("devis_express_pro") || "{}");
+    proFields.forEach((id) => {
+      if (savedPro[id]) el(id).value = savedPro[id];
+      el(id).addEventListener("input", () => {
+        const data = {};
+        proFields.forEach((f) => (data[f] = el(f).value));
+        localStorage.setItem("devis_express_pro", JSON.stringify(data));
+        renderTotals();
+      });
+    });
+
+    const today = new Date();
+    el("quoteNum").value = `DEV-${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}01`;
+
+    let lines = [
+      { desc: "Main-d'œuvre", qty: 2, unitPrice: 55, vat: 10 },
+      { desc: "Fournitures", qty: 1, unitPrice: 120, vat: 20 }
+    ];
+
+    function renderLines() {
+      const box = el("lines");
+      box.innerHTML = "";
+      lines.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "line";
+        row.innerHTML = `
+          <input placeholder="Désignation" value="${esc(item.desc)}" data-k="desc" data-i="${idx}" />
+          <input type="number" step="0.5" min="0" placeholder="Qté" value="${item.qty}" data-k="qty" data-i="${idx}" />
+          <input type="number" step="0.01" min="0" placeholder="PU HT" value="${item.unitPrice}" data-k="unitPrice" data-i="${idx}" />
+          <select data-k="vat" data-i="${idx}">
+            <option value="20" ${item.vat == 20 ? "selected" : ""}>TVA 20 %</option>
+            <option value="10" ${item.vat == 10 ? "selected" : ""}>TVA 10 %</option>
+            <option value="5.5" ${item.vat == 5.5 ? "selected" : ""}>TVA 5,5 %</option>
+            <option value="0" ${item.vat == 0 ? "selected" : ""}>TVA 0 %</option>
+          </select>
+          <button type="button" class="btn-del" data-del="${idx}" title="Supprimer">×</button>
+        `;
+        box.appendChild(row);
+      });
+      box.querySelectorAll("input, select").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const i = Number(e.target.dataset.i);
+          const k = e.target.dataset.k;
+          lines[i][k] = k === "desc" ? e.target.value : Number(e.target.value || 0);
+          renderTotals();
+        });
+      });
+      box.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          lines.splice(Number(e.target.dataset.del), 1);
+          renderLines();
+          renderTotals();
+        });
+      });
+    }
+
+    function computeTotals() {
+      const franchise = el("vatMode").value === "franchise";
+      let totalHT = 0;
+      let totalVAT = 0;
+      lines.forEach((l) => {
+        const ht = l.qty * l.unitPrice;
+        totalHT += ht;
+        if (!franchise) totalVAT += ht * (l.vat / 100);
+      });
+      return { franchise, totalHT, totalVAT, totalTTC: totalHT + totalVAT };
+    }
+
+    function renderTotals() {
+      const t = computeTotals();
+      el("totals").innerHTML = t.franchise
+        ? `Total net à payer : <strong>${fmt(t.totalHT)}</strong><br><span class="note">TVA non applicable, art. 293 B du CGI</span>`
+        : `Total HT : ${fmt(t.totalHT)}<br>TVA : ${fmt(t.totalVAT)}<br><strong>Total TTC : ${fmt(t.totalTTC)}</strong>`;
+    }
+
+    el("addLineBtn").addEventListener("click", () => {
+      lines.push({ desc: "", qty: 1, unitPrice: 0, vat: 10 });
+      renderLines();
+      renderTotals();
+    });
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    el("dictateBtn").addEventListener("click", () => {
+      if (!SpeechRec) {
+        el("voiceStatus").textContent = "Dictée directe indisponible sur ce navigateur : utilise le micro du clavier.";
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = "fr-FR";
+      el("voiceStatus").textContent = "Écoute en cours… parle normalement.";
+      rec.onresult = (e) => {
+        const txt = e.results[0][0].transcript;
+        el("voiceNotes").value = (el("voiceNotes").value ? el("voiceNotes").value + " " : "") + txt;
+        el("voiceStatus").textContent = "Texte ajouté.";
+      };
+      rec.onerror = () => {
+        el("voiceStatus").textContent = "Micro refusé ou indisponible : utilise le micro du clavier.";
+      };
+      rec.start();
+    });
+
+    el("pdfBtn").addEventListener("click", () => {
+      const t = computeTotals();
+      const dateStr = new Date().toLocaleDateString("fr-FR");
+      const rows = lines.map((l) => {
+        const ht = l.qty * l.unitPrice;
+        return `<tr>
+          <td>${esc(l.desc)}</td>
+          <td class="num">${l.qty}</td>
+          <td class="num">${fmt(l.unitPrice)}</td>
+          <td class="num">${t.franchise ? "—" : l.vat + " %"}</td>
+          <td class="num">${fmt(ht)}</td>
+        </tr>`;
+      }).join("");
+
+      el("printView").innerHTML = `
+        <h1>DEVIS ${esc(el("quoteNum").value)}</h1>
+        <p><strong>Date :</strong> ${dateStr} — <strong>Validité :</strong> ${esc(el("validDays").value)} jours</p>
+        <p><strong>Émetteur :</strong> ${esc(el("proName").value)} — SIRET : ${esc(el("proSiret").value)}<br>
+        ${esc(el("proAddress").value)} — ${esc(el("proPhone").value)}</p>
+        <p><strong>Client :</strong> ${esc(el("clientName").value)}<br>${esc(el("clientAddress").value)}</p>
+        ${el("voiceNotes").value ? `<p><strong>Objet :</strong> ${esc(el("voiceNotes").value)}</p>` : ""}
+        <table>
+          <thead><tr><th>Désignation</th><th class="num">Qté</th><th class="num">PU HT</th><th class="num">TVA</th><th class="num">Total HT</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="totals">${el("totals").innerHTML}</div>
+        <p style="margin-top:32px;">Bon pour accord — Date et signature du client :</p>
+      `;
+      window.print();
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    renderLines();
+    renderTotals();
+  </script>
+</body>
+</html>
