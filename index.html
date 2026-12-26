@@ -1113,6 +1113,7 @@
 
   <article id="printView"></article>
 
+  
   <script>
     const PAYMENT_URL = "https://" + "buy." + "stripe.com/" + "aFa7sL2xu8cKd9n9sP93y00";
     const UNLOCK_CODE = "PRO25-ARTISAN";
@@ -1181,7 +1182,19 @@
     let lines = [
       { desc: "Main-d'œuvre", qty: 2, unitPrice: 55, vat: 10 },
       { desc: "Fournitures", qty: 1, unitPrice: 120, vat: 20 }
-    ];
+    ];window.ajouterLigneDevis = (label, qte, unite, pu, tva) => {
+  lines.push({
+    desc: String(label),
+    qty: Number(qte) || 0,
+    unit: String(unite),
+        unitPrice: Number(pu) || 0,
+    
+    vat: Number(tva) || 0
+  });
+  renderLines();
+  renderTotals();
+};
+
 
     let favs = JSON.parse(localStorage.getItem("devis_express_favs") || "[]");
     function renderFavs() {
